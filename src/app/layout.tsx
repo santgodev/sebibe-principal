@@ -1,10 +1,22 @@
 import type { Metadata, Viewport } from "next";
-import { Outfit } from "next/font/google";
+import { Outfit, Inter, Playfair_Display } from "next/font/google";
 import "./globals.css";
 
 const outfit = Outfit({
   subsets: ["latin"],
   variable: "--font-outfit",
+  display: "swap",
+});
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const playfair = Playfair_Display({
+  subsets: ["latin"],
+  variable: "--font-playfair",
   display: "swap",
 });
 
@@ -14,9 +26,19 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://sebibe.org"),
   title: "SEBIBE | Seminario Bíblico Internacional Berea",
-  description: "Formación teológica inmersiva y comunitaria en Fusagasugá. Discipulado profundo para impactar una generación.",
-  keywords: ["seminario biblico", "teologia", "berea", "formacion ministerial", "fusagasuga", "mision global", "estudio biblico"],
+  description:
+    "Formación teológica inmersiva y comunitaria en Fusagasugá. Discipulado profundo para impactar una generación.",
+  keywords: [
+    "seminario biblico",
+    "teologia",
+    "berea",
+    "formacion ministerial",
+    "fusagasuga",
+    "mision global",
+    "estudio biblico",
+  ],
   authors: [{ name: "SEBIBE" }],
   openGraph: {
     title: "SEBIBE | Seminario Bíblico Internacional Berea",
@@ -50,7 +72,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es" className={outfit.variable} suppressHydrationWarning>
+    <html lang="es" className={`${outfit.variable} ${inter.variable} ${playfair.variable}`} suppressHydrationWarning>
       <body suppressHydrationWarning>
         <script
           type="application/ld+json"
@@ -58,21 +80,25 @@ export default function RootLayout({
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "EducationalOrganization",
-              "name": "Seminario Bíblico Internacional Berea - SEBIBE",
-              "url": "https://sebibe.org",
-              "logo": "/assets/images/brand/logo-main.png",
-              "description": "Formando líderes para la misión global con excelencia y compromiso.",
-              "address": {
+              name: "Seminario Bíblico Internacional Berea - SEBIBE",
+              url: "https://sebibe.org",
+              logo: "/assets/images/brand/logo-main.png",
+              description:
+                "Formando líderes para la misión global con excelencia y compromiso.",
+              address: {
                 "@type": "PostalAddress",
-                "addressLocality": "Fusagasugá",
-                "addressRegion": "Cundinamarca",
-                "addressCountry": "CO"
+                addressLocality: "Fusagasugá",
+                addressRegion: "Cundinamarca",
+                addressCountry: "CO",
               },
-              "telephone": "+573144787072"
-            })
+              telephone: "+573144787072",
+            }),
           }}
         />
         <LanguageProvider>
+          <a href="#main-content" className="skip-link">
+            Saltar al contenido
+          </a>
           <Navbar />
           {children}
           <Footer />

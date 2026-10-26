@@ -1,41 +1,40 @@
-import VideoSection from "@/components/VideoSection";
-import FacultySection from "@/components/FacultySection";
-import StatsSection from "@/components/StatsSection";
-import CTA from "@/components/CTA";
-import { Metadata } from "next";
-import styles from "./Nosotros.module.css";
+import type { Metadata } from "next";
+import NosotrosClient from "./NosotrosClient";
 
 export const metadata: Metadata = {
-    title: "Nosotros | SEBIBE",
-    description: "Nuestra visión es formar una generación de líderes apasionados, fundamentados en la Palabra y listos para impactar el mundo.",
+  title: "Nosotros | Seminario Bíblico Internacional Berea (SEBIBE)",
+  description:
+    "Breve historia, visión, misión y valores del Seminario Bíblico Berea (SEBIBE). Formando líderes para la misión global con excelencia y fuego pentecostal.",
+  keywords: [
+    "SEBIBE nosotros",
+    "historia SEBIBE",
+    "mision y vision sebibe",
+    "seminario biblico berea fusagasuga",
+    "Wayne Wozniak",
+    "Fabian Preciado",
+    "Facultad de Estudios Teologicos y Pastorales FETP",
+    "Iglesia de Dios en Colombia",
+    "Church of God",
+  ],
+  openGraph: {
+    title: "Nosotros | Seminario Bíblico Internacional Berea (SEBIBE)",
+    description:
+      "Formando líderes para la misión global. Conoce nuestra historia, misión, visión y los valores que nos fundamentan.",
+    url: "https://sebibe.org/nosotros",
+    siteName: "SEBIBE",
+    images: [
+      {
+        url: "/assets/images/sections/nosotros.png",
+        width: 1200,
+        height: 1200,
+        alt: "Liderazgo y Familia SEBIBE - Nosotros",
+      },
+    ],
+    locale: "es_CO",
+    type: "website",
+  },
 };
 
 export default function NosotrosPage() {
-    return (
-        <main className={styles.page}>
-            {/* Cinematic Page Header */}
-            <header className={styles.hero}>
-                <div className={styles.heroContent}>
-                    <span className={styles.eyebrow}>CONÓCENOS</span>
-                    <h1 className={styles.title}>
-                        Nuestra <span className={styles.italic}>Identidad</span>
-                    </h1>
-                    <div className={styles.divider} />
-                    <p className={styles.desc}>
-                        Somos una comunidad vibrante dedicada a equipar a la próxima generación de líderes. Nuestra misión es la formación teológica profunda y el discipulado que trasciende el aula.
-                    </p>
-                </div>
-            </header>
-
-            {/* Core Video Section - The main focus */}
-            <div className={styles.videoWrapper}>
-                <VideoSection />
-            </div>
-
-            {/* Final CTA */}
-            <div className="py-20 bg-[#020617]">
-                <CTA />
-            </div>
-        </main>
-    );
+  return <NosotrosClient />;
 }

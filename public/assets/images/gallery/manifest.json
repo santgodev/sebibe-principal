@@ -1,0 +1,178 @@
+{
+  "docentes": [
+    {
+      "original": "Doc1.jpeg",
+      "clean": "docente-1.jpeg",
+      "path": "/assets/images/gallery/docentes/docente-1.jpeg"
+    },
+    {
+      "original": "Doc10.jpeg",
+      "clean": "docente-2.jpeg",
+      "path": "/assets/images/gallery/docentes/docente-2.jpeg"
+    },
+    {
+      "original": "Doc11.jpeg",
+      "clean": "docente-3.jpeg",
+      "path": "/assets/images/gallery/docentes/docente-3.jpeg"
+    },
+    {
+      "original": "Doc12.jpeg",
+      "clean": "docente-4.jpeg",
+      "path": "/assets/images/gallery/docentes/docente-4.jpeg"
+    },
+    {
+      "original": "Doc13.jpeg",
+      "clean": "docente-5.jpeg",
+      "path": "/assets/images/gallery/docentes/docente-5.jpeg"
+    },
+    {
+      "original": "Doc2.jpeg",
+      "clean": "docente-6.jpeg",
+      "path": "/assets/images/gallery/docentes/docente-6.jpeg"
+    },
+    {
+      "original": "Doc3.jpeg",
+      "clean": "docente-7.jpeg",
+      "path": "/assets/images/gallery/docentes/docente-7.jpeg"
+    },
+    {
+      "original": "Doc4.jpeg",
+      "clean": "docente-8.jpeg",
+      "path": "/assets/images/gallery/docentes/docente-8.jpeg"
+    },
+    {
+      "original": "Doc5.jpeg",
+      "clean": "docente-9.jpeg",
+      "path": "/assets/images/gallery/docentes/docente-9.jpeg"
+    },
+    {
+      "original": "Doc6.jpeg",
+      "clean": "docente-10.jpeg",
+      "path": "/assets/images/gallery/docentes/docente-10.jpeg"
+    },
+    {
+      "original": "Doc7.jpeg",
+      "clean": "docente-11.jpeg",
+      "path": "/assets/images/gallery/docentes/docente-11.jpeg"
+    },
+    {
+      "original": "Doc8.jpeg",
+      "clean": "docente-12.jpeg",
+      "path": "/assets/images/gallery/docentes/docente-12.jpeg"
+    },
+    {
+      "original": "Doc9.jpeg",
+      "clean": "docente-13.jpeg",
+      "path": "/assets/images/gallery/docentes/docente-13.jpeg"
+    }
+  ],
+  "capilla": [
+    {
+      "original": "edai.jpeg",
+      "clean": "capilla-1.jpeg",
+      "path": "/assets/images/gallery/capilla/capilla-1.jpeg"
+    },
+    {
+      "original": "IMG_2864.JPG",
+      "clean": "capilla-2.jpg",
+      "path": "/assets/images/gallery/capilla/capilla-2.jpg"
+    },
+    {
+      "original": "IMG_2865.JPG",
+      "clean": "capilla-3.jpg",
+      "path": "/assets/images/gallery/capilla/capilla-3.jpg"
+    },
+    {
+      "original": "IMG_2866.JPG",
+      "clean": "capilla-4.jpg",
+      "path": "/assets/images/gallery/capilla/capilla-4.jpg"
+    },
+    {
+      "original": "IMG_2867.JPG",
+      "clean": "capilla-5.jpg",
+      "path": "/assets/images/gallery/capilla/capilla-5.jpg"
+    },
+    {
+      "original": "IMG_2875.JPG",
+      "clean": "capilla-6.jpg",
+      "path": "/assets/images/gallery/capilla/capilla-6.jpg"
+    },
+    {
+      "original": "WhatsApp Image 2026-09-21 at 2.55.20 PM (1).jpeg",
+      "clean": "capilla-7.jpeg",
+      "path": "/assets/images/gallery/capilla/capilla-7.jpeg"
+    },
+    {
+      "original": "WhatsApp Image 2026-09-21 at 2.55.20 PM.jpeg",
+      "clean": "capilla-8.jpeg",
+      "path": "/assets/images/gallery/capilla/capilla-8.jpeg"
+    },
+    {
+      "original": "WhatsApp Image 2026-09-21 at 2.55.21 PM (1).jpeg",
+      "clean": "capilla-9.jpeg",
+      "path": "/assets/images/gallery/capilla/capilla-9.jpeg"
+    },
+    {
+      "original": "WhatsApp Image 2026-09-21 at 2.55.21 PM.jpeg",
+      "clean": "capilla-10.jpeg",
+      "path": "/assets/images/gallery/capilla/capilla-10.jpeg"
+    },
+    {
+      "original": "capilla-11.jpeg",
+      "clean": "capilla-11.jpeg",
+      "path": "/assets/images/gallery/capilla/capilla-11.jpeg"
+    },
+    {
+      "original": "capilla-12.jpeg",
+      "clean": "capilla-12.jpeg",
+      "path": "/assets/images/gallery/capilla/capilla-12.jpeg"
+    },
+    {
+      "original": "_MG_2863.JPG",
+      "clean": "capilla-13.jpg",
+      "path": "/assets/images/gallery/capilla/capilla-13.jpg"
+    }
+  ],
+  "amigos": [
+    {
+      "original": "Ami5.jpeg",
+      "clean": "amigo-1.jpeg",
+      "path": "/assets/images/gallery/amigos/amigo-1.jpeg"
+    },
+    {
+      "original": "Amig 3.jpeg",
+      "clean": "amigo-2.jpeg",
+      "path": "/assets/images/gallery/amigos/amigo-2.jpeg"
+    },
+    {
+      "original": "Amig4.jpeg",
+      "clean": "amigo-3.jpeg",
+      "path": "/assets/images/gallery/amigos/amigo-3.jpeg"
+    },
+    {
+      "original": "Amigos 2.jpeg",
+      "clean": "amigo-4.jpeg",
+      "path": "/assets/images/gallery/amigos/amigo-4.jpeg"
+    },
+    {
+      "original": "Amigos.jpeg",
+      "clean": "amigo-5.jpeg",
+      "path": "/assets/images/gallery/amigos/amigo-5.jpeg"
+    },
+    {
+      "original": "WhatsApp Image 2026-09-21 at 3.06.48 PM.jpeg",
+      "clean": "amigo-6.jpeg",
+      "path": "/assets/images/gallery/amigos/amigo-6.jpeg"
+    },
+    {
+      "original": "WhatsApp Image 2026-09-21 at 3.06.49 PM.jpeg",
+      "clean": "amigo-7.jpeg",
+      "path": "/assets/images/gallery/amigos/amigo-7.jpeg"
+    },
+    {
+      "original": "WhatsApp Image 2026-09-21 at 3.06.50 PM.jpeg",
+      "clean": "amigo-8.jpeg",
+      "path": "/assets/images/gallery/amigos/amigo-8.jpeg"
+    }
+  ]
+}

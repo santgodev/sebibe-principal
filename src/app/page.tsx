@@ -1,6 +1,10 @@
 "use client";
 import dynamic from "next/dynamic";
 import Hero from "@/components/Hero";
+import {
+  VoucherPromoModal,
+  VoucherPromoSection,
+} from "@/components/VoucherPromoExperience";
 import VideoSection from "@/components/VideoSection";
 import Features from "@/components/Features";
 import ProgramsSection from "@/components/ProgramsSection";
@@ -34,7 +38,9 @@ const Testimonials = dynamic(() => import("@/components/Testimonials"), {
 export default function Home() {
   return (
     <main id="main-content">
+      <VoucherPromoModal />
       <Hero />
+      <VoucherPromoSection />
       <VideoSection />
       <FacilitiesShowcase />
       <ProgramsSection />

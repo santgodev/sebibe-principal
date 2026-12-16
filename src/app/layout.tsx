@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Outfit, Inter, Playfair_Display } from "next/font/google";
+import { Outfit, Inter, Playfair_Display, Pacifico, Montserrat, Lora } from "next/font/google";
 import "./globals.css";
 
 const outfit = Outfit({
@@ -17,6 +17,28 @@ const inter = Inter({
 const playfair = Playfair_Display({
   subsets: ["latin"],
   variable: "--font-playfair",
+  display: "swap",
+});
+
+const pacifico = Pacifico({
+  weight: "400",
+  subsets: ["latin"],
+  variable: "--font-voucher-script",
+  display: "swap",
+});
+
+const montserrat = Montserrat({
+  weight: ["600", "700", "800", "900"],
+  subsets: ["latin"],
+  variable: "--font-voucher-display",
+  display: "swap",
+});
+
+const lora = Lora({
+  weight: ["500", "600"],
+  style: ["italic"],
+  subsets: ["latin"],
+  variable: "--font-voucher-serif",
   display: "swap",
 });
 
@@ -72,7 +94,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es" className={`${outfit.variable} ${inter.variable} ${playfair.variable}`} suppressHydrationWarning>
+    <html
+      lang="es"
+      className={`${outfit.variable} ${inter.variable} ${playfair.variable} ${pacifico.variable} ${montserrat.variable} ${lora.variable}`}
+      suppressHydrationWarning
+    >
       <body suppressHydrationWarning>
         <script
           type="application/ld+json"

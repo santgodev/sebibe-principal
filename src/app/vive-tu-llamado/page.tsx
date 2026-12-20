@@ -1,12 +1,14 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import {
   Play,
   ArrowRight,
+  ChevronLeft,
+  ChevronRight,
   Download,
   FileText,
   MessageCircle,
@@ -42,10 +44,20 @@ const youtubeVideos = [
 export default function ViveTuLlamadoPage() {
   const { t, language } = useLanguage();
   const isEn = language === "en";
+  const videosRef = useRef<HTMLDivElement>(null);
   const [selectedVideo, setSelectedVideo] = useState<{
     youtubeId: string;
     title: string;
   } | null>(null);
+
+  const scrollVideos = (direction: number) => {
+    const el = videosRef.current;
+    if (!el) return;
+    el.scrollBy({
+      left: direction * Math.round(el.clientWidth * 0.84),
+      behavior: "smooth",
+    });
+  };
 
   const whatsappGuideUrl =
     "https://wa.me/573144787072?text=" +
@@ -172,11 +184,11 @@ export default function ViveTuLlamadoPage() {
       ───────────────────────────────────────────────────────── */}
       <section
         id="conversaciones"
-        className="relative w-full py-16 sm:py-24 md:py-28 bg-white border-b border-[#d5d4ca]/60"
+        className="relative w-full py-12 sm:py-24 md:py-28 bg-white border-b border-[#d5d4ca]/60"
       >
         <div className="max-w-[1400px] mx-auto px-4 sm:px-8 lg:px-16">
-          <div className="max-w-3xl mb-10 sm:mb-14">
-            <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-[#202e48] font-normal tracking-tight mb-3">
+          <div className="max-w-3xl mb-6 sm:mb-14">
+            <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-[#202e48] font-normal tracking-tight mb-2 sm:mb-3">
               {t(
                 "vivel_vid_section_title",
                 "Experiencias Reales",
@@ -184,7 +196,7 @@ export default function ViveTuLlamadoPage() {
               )}
               .
             </h2>
-            <p className="font-sans text-base sm:text-lg text-[#555d66] font-light leading-relaxed mb-0">
+            <p className="font-sans text-sm sm:text-lg text-[#555d66] font-light leading-relaxed mb-0">
               {t(
                 "vivel_vid_section_desc",
                 "Conversaciones en Berea sobre misión, vocación y fidelidad en el ministerio.",
@@ -193,7 +205,36 @@ export default function ViveTuLlamadoPage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+          {/* Indicador horizontal en móvil */}
+          <div className="flex items-center justify-between gap-3 mb-4 md:hidden">
+            <span className="inline-flex items-center gap-1.5 text-xs font-sans font-medium text-[#244cab]">
+              <span>{isEn ? "Swipe sideways" : "Desliza hacia los lados"}</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </span>
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => scrollVideos(-1)}
+                aria-label={isEn ? "Previous video" : "Video anterior"}
+                className="w-8 h-8 rounded-full border border-[#d5d4ca] bg-white text-[#202e48] hover:border-[#244cab] flex items-center justify-center"
+              >
+                <ChevronLeft className="w-4 h-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => scrollVideos(1)}
+                aria-label={isEn ? "Next video" : "Siguiente video"}
+                className="w-8 h-8 rounded-full border border-[#d5d4ca] bg-white text-[#202e48] hover:border-[#244cab] flex items-center justify-center"
+              >
+                <ChevronRight className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
+
+          <div
+            ref={videosRef}
+            className="flex overflow-x-auto snap-x snap-mandatory no-scrollbar gap-4 -mx-4 px-4 pb-2 md:grid md:grid-cols-3 md:gap-8 md:overflow-visible md:mx-0 md:px-0 md:pb-0"
+          >
             {youtubeVideos.map((video, index) => {
               const videoTitle = language === "en" ? video.titleEn : video.title;
               return (
@@ -210,7 +251,7 @@ export default function ViveTuLlamadoPage() {
                       title: videoTitle,
                     })
                   }
-                  className="group text-left rounded-3xl overflow-hidden bg-[#faf9f6] border border-[#d5d4ca]/80 hover:border-[#244cab]/50 shadow-sm hover:shadow-xl transition-all flex flex-col"
+                  className="w-[82vw] sm:w-[340px] md:w-auto shrink-0 snap-center group text-left rounded-3xl overflow-hidden bg-[#faf9f6] border border-[#d5d4ca]/80 hover:border-[#244cab]/50 shadow-sm hover:shadow-xl transition-all flex flex-col"
                 >
                   <div className="relative aspect-video w-full overflow-hidden bg-[#162035]">
                     <Image

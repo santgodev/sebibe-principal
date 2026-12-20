@@ -1,5 +1,6 @@
 "use client";
 
+import { useRef } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import {
@@ -7,6 +8,8 @@ import {
   Globe,
   Clock,
   ArrowRight,
+  ChevronLeft,
+  ChevronRight,
   Flame,
   BookOpen,
   Users,
@@ -258,9 +261,97 @@ function WhatsAppIcon({ className = "w-5 h-5" }: { className?: string }) {
   );
 }
 
+function SwipeHint({
+  isEn,
+  dark = false,
+  onPrev,
+  onNext,
+  hideAbove = "lg:hidden",
+}: {
+  isEn: boolean;
+  dark?: boolean;
+  onPrev?: () => void;
+  onNext?: () => void;
+  hideAbove?: string;
+}) {
+  return (
+    <div
+      className={`flex items-center justify-between gap-3 mb-4 ${hideAbove}`}
+    >
+      <span
+        className={`inline-flex items-center gap-1.5 text-xs font-sans font-medium ${
+          dark ? "text-[#93c5fd]" : "text-[#244cab]"
+        }`}
+      >
+        <span>{isEn ? "Swipe sideways" : "Desliza hacia los lados"}</span>
+        <ArrowRight className="w-3.5 h-3.5" />
+      </span>
+
+      {onPrev && onNext && (
+        <div className="flex items-center gap-1.5">
+          <button
+            type="button"
+            onClick={onPrev}
+            aria-label={isEn ? "Previous" : "Anterior"}
+            className={`w-8 h-8 rounded-full border flex items-center justify-center transition-colors ${
+              dark
+                ? "border-white/20 text-white hover:bg-white/10"
+                : "border-[#d5d4ca] bg-white text-[#202e48] hover:border-[#244cab]"
+            }`}
+          >
+            <ChevronLeft className="w-4 h-4" />
+          </button>
+          <button
+            type="button"
+            onClick={onNext}
+            aria-label={isEn ? "Next" : "Siguiente"}
+            className={`w-8 h-8 rounded-full border flex items-center justify-center transition-colors ${
+              dark
+                ? "border-white/20 text-white hover:bg-white/10"
+                : "border-[#d5d4ca] bg-white text-[#202e48] hover:border-[#244cab]"
+            }`}
+          >
+            <ChevronRight className="w-4 h-4" />
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
+
 export default function ImpactoRiverClient() {
   const { language } = useLanguage();
   const isEn = language === "en";
+
+  const visionRef = useRef<HTMLDivElement>(null);
+  const campusesRef = useRef<HTMLDivElement>(null);
+  const valuesRef = useRef<HTMLDivElement>(null);
+  const focusesRef = useRef<HTMLDivElement>(null);
+  const processRef = useRef<HTMLDivElement>(null);
+  const faithRef = useRef<HTMLDivElement>(null);
+
+  const scrollSlider = (
+    ref: React.RefObject<HTMLDivElement | null>,
+    direction: number
+  ) => {
+    const el = ref.current;
+    if (!el) return;
+    const step = Math.round(el.clientWidth * 0.82);
+    el.scrollBy({ left: direction * step, behavior: "smooth" });
+  };
+
+  const scrollToValue = (index: number) => {
+    const el = valuesRef.current;
+    if (!el) return;
+    const card = el.children[index] as HTMLElement | undefined;
+    if (card) {
+      card.scrollIntoView({
+        behavior: "smooth",
+        inline: "center",
+        block: "nearest",
+      });
+    }
+  };
 
   const whatsappUrl =
     "https://wa.me/573144787072?text=" +
@@ -278,14 +369,14 @@ export default function ImpactoRiverClient() {
       {/* ─────────────────────────────────────────────────────────
           1. HERO EDITORIAL — IMPACTO RIVER
       ───────────────────────────────────────────────────────── */}
-      <section className="relative w-full pt-28 sm:pt-36 md:pt-44 pb-14 sm:pb-20 border-b border-[#d5d4ca]/60">
+      <section className="relative w-full pt-24 sm:pt-36 md:pt-44 pb-10 sm:pb-20 border-b border-[#d5d4ca]/60">
         <div className="max-w-[1400px] mx-auto px-4 sm:px-8 lg:px-16">
-          <div className="max-w-5xl mb-10 sm:mb-14">
+          <div className="max-w-5xl mb-8 sm:mb-14">
             <motion.div
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
-              className="flex items-center gap-2.5 text-[#244cab] text-xs sm:text-sm font-sans font-semibold tracking-[0.2em] uppercase mb-4 sm:mb-6"
+              className="flex items-center gap-2.5 text-[#244cab] text-xs sm:text-sm font-sans font-semibold tracking-[0.2em] uppercase mb-3 sm:mb-6"
             >
               <span className="w-2 h-2 rounded-full bg-[#244cab] animate-pulse" />
               <span>{isEn ? "CHURCH" : "IGLESIA"}</span>
@@ -295,7 +386,7 @@ export default function ImpactoRiverClient() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.08 }}
-              className="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-[5.2rem] font-normal tracking-[-0.03em] leading-[1.06] text-[#202e48] mb-5 sm:mb-6"
+              className="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-[5.2rem] font-normal tracking-[-0.03em] leading-[1.06] text-[#202e48] mb-4 sm:mb-6"
             >
               Impacto <span className="italic text-[#244cab]">River.</span>
             </motion.h1>
@@ -304,7 +395,7 @@ export default function ImpactoRiverClient() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.14 }}
-              className="font-serif italic text-xl sm:text-2xl md:text-3xl text-[#785438] leading-snug mb-6 sm:mb-8"
+              className="font-serif italic text-lg sm:text-2xl md:text-3xl text-[#785438] leading-snug mb-4 sm:mb-8"
             >
               {isEn
                 ? "“Impacting lives, making disciples, and transforming generations.”"
@@ -315,7 +406,7 @@ export default function ImpactoRiverClient() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.2 }}
-              className="font-sans text-base sm:text-lg md:text-xl text-[#555d66] font-light leading-relaxed max-w-4xl mb-8"
+              className="font-sans text-sm sm:text-lg md:text-xl text-[#555d66] font-light leading-relaxed max-w-4xl mb-6 sm:mb-8"
             >
               {isEn
                 ? "It is God's dream placed in the hearts of young people who put into practice in real-world environments what they learn in the classroom. As a church, we exist to glorify God by forming disciples of Jesus Christ who live under the power of the Holy Spirit, impact their generation with the Gospel, serve with love, grow in community, and fulfill the Great Commission through the multiplication of leaders, ministries, and new churches."
@@ -332,7 +423,7 @@ export default function ImpactoRiverClient() {
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2.5 bg-[#1ea952] hover:bg-[#178f44] text-white hover:text-white font-sans font-medium text-sm sm:text-base px-6 py-3.5 rounded-full shadow-lg shadow-[#1ea952]/25 transition-all hover:scale-[1.02]"
+                className="inline-flex items-center gap-2.5 bg-[#1ea952] hover:bg-[#178f44] text-white hover:text-white font-sans font-medium text-sm sm:text-base px-6 py-3 rounded-full shadow-lg shadow-[#1ea952]/25 transition-all hover:scale-[1.02]"
               >
                 <WhatsAppIcon className="w-5 h-5" />
                 <span>
@@ -342,7 +433,7 @@ export default function ImpactoRiverClient() {
 
               <a
                 href="#sedes"
-                className="inline-flex items-center gap-2 bg-white hover:bg-[#eae7dc] text-[#202e48] hover:text-[#202e48] border border-[#d5d4ca] font-sans font-medium text-sm sm:text-base px-6 py-3.5 rounded-full transition-all"
+                className="inline-flex items-center gap-2 bg-white hover:bg-[#eae7dc] text-[#202e48] hover:text-[#202e48] border border-[#d5d4ca] font-sans font-medium text-sm sm:text-base px-5 py-3 rounded-full transition-all"
               >
                 <span>
                   {isEn ? "Explore our campuses" : "Conoce nuestras sedes"}
@@ -417,24 +508,33 @@ export default function ImpactoRiverClient() {
       </section>
 
       {/* ─────────────────────────────────────────────────────────
-          2. VISIÓN Y PROPÓSITO
+          2. VISIÓN Y PROPÓSITO (Carrusel horizontal en móvil)
       ───────────────────────────────────────────────────────── */}
-      <section className="relative w-full py-16 sm:py-24 md:py-32 bg-white border-b border-[#d5d4ca]/60">
+      <section className="relative w-full py-12 sm:py-24 md:py-32 bg-white border-b border-[#d5d4ca]/60">
         <div className="max-w-[1400px] mx-auto px-4 sm:px-8 lg:px-16">
-          <div className="mb-10 sm:mb-16">
+          <div className="mb-6 sm:mb-14">
             <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-[#202e48] font-normal tracking-tight">
               {isEn ? "Our Vision & Purpose." : "Nuestra Visión y Propósito."}
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-20 items-start">
+          <SwipeHint
+            isEn={isEn}
+            onPrev={() => scrollSlider(visionRef, -1)}
+            onNext={() => scrollSlider(visionRef, 1)}
+          />
+
+          <div
+            ref={visionRef}
+            className="flex overflow-x-auto snap-x snap-mandatory no-scrollbar gap-4 -mx-4 px-4 pb-2 lg:grid lg:grid-cols-2 lg:gap-20 lg:overflow-visible lg:mx-0 lg:px-0 lg:pb-0 items-stretch lg:items-start"
+          >
             {/* Visión */}
             <motion.div
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.65 }}
-              className="space-y-4 sm:space-y-6"
+              className="w-[86vw] sm:w-[440px] lg:w-auto shrink-0 snap-center rounded-2xl lg:rounded-none border lg:border-0 border-[#d5d4ca]/80 bg-[#faf9f6] lg:bg-transparent p-5 sm:p-6 lg:p-0 space-y-4 sm:space-y-6"
             >
               <div className="flex items-center gap-3">
                 <span className="font-serif text-2xl sm:text-4xl text-[#244cab] font-normal">
@@ -447,7 +547,7 @@ export default function ImpactoRiverClient() {
                 {isEn ? "Our Vision." : "Nuestra Visión."}
               </h3>
 
-              <blockquote className="font-serif text-lg sm:text-2xl text-[#202e48] font-light leading-relaxed italic border-l-2 border-[#244cab] pl-4 sm:pl-6 py-1 sm:py-2">
+              <blockquote className="font-serif text-base sm:text-2xl text-[#202e48] font-light leading-relaxed italic border-l-2 border-[#244cab] pl-4 sm:pl-6 py-1 sm:py-2">
                 {isEn
                   ? "“To be a healthy, influential, and multiplying church that transforms families, forms leaders of integrity, and extends the Kingdom of God in the Sumapaz region and across our nation, reflecting the character of Christ and the power of the Gospel.”"
                   : "“Ser una iglesia saludable, influyente y multiplicadora que transforme familias, forme líderes íntegros y extienda el Reino de Dios en la región del Sumapaz y en nuestro país, reflejando el carácter de Cristo y el poder del Evangelio.”"}
@@ -460,7 +560,7 @@ export default function ImpactoRiverClient() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.65, delay: 0.12 }}
-              className="space-y-4 sm:space-y-6 lg:border-l lg:border-[#d5d4ca] lg:pl-16 pt-8 lg:pt-0 border-t border-[#d5d4ca] lg:border-t-0"
+              className="w-[86vw] sm:w-[440px] lg:w-auto shrink-0 snap-center rounded-2xl lg:rounded-none border lg:border-0 border-[#d5d4ca]/80 bg-[#faf9f6] lg:bg-transparent p-5 sm:p-6 lg:p-0 space-y-4 sm:space-y-6 lg:border-l lg:border-[#d5d4ca] lg:pl-16"
             >
               <div className="flex items-center gap-3">
                 <span className="font-serif text-2xl sm:text-4xl text-[#785438] font-normal">
@@ -473,7 +573,7 @@ export default function ImpactoRiverClient() {
                 {isEn ? "Our Purpose." : "Nuestro Propósito."}
               </h3>
 
-              <blockquote className="font-serif text-lg sm:text-2xl text-[#202e48] font-light leading-relaxed italic border-l-2 border-[#785438] pl-4 sm:pl-6 py-1 sm:py-2">
+              <blockquote className="font-serif text-base sm:text-2xl text-[#202e48] font-light leading-relaxed italic border-l-2 border-[#785438] pl-4 sm:pl-6 py-1 sm:py-2">
                 {isEn
                   ? "“To connect people with God, form committed disciples, and build a community that lives to worship, serve, grow, and reach others for Christ.”"
                   : "“Conectar a las personas con Dios, formar discípulos comprometidos y desarrollar una comunidad que viva para adorar, servir, crecer y alcanzar a otros para Cristo.”"}
@@ -484,26 +584,35 @@ export default function ImpactoRiverClient() {
       </section>
 
       {/* ─────────────────────────────────────────────────────────
-          3. SEDES MULTICAMPUS + BOTÓN DE WHATSAPP
+          3. SEDES MULTICAMPUS + BOTÓN DE WHATSAPP (Horizontal en móvil)
       ───────────────────────────────────────────────────────── */}
       <section
         id="sedes"
-        className="relative w-full py-16 sm:py-24 md:py-28 bg-[#f5f3ec] border-b border-[#d5d4ca]/60"
+        className="relative w-full py-12 sm:py-24 md:py-28 bg-[#f5f3ec] border-b border-[#d5d4ca]/60"
       >
         <div className="max-w-[1400px] mx-auto px-4 sm:px-8 lg:px-16">
-          <div className="max-w-3xl mb-10 sm:mb-14">
-            <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-[#202e48] font-normal tracking-tight mb-4">
+          <div className="max-w-3xl mb-6 sm:mb-12">
+            <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-[#202e48] font-normal tracking-tight mb-3 sm:mb-4">
               {isEn ? "Our Campuses." : "Nuestras Sedes."}
             </h2>
-            <p className="font-sans text-base sm:text-lg text-[#555d66] font-light leading-relaxed">
+            <p className="font-sans text-sm sm:text-lg text-[#555d66] font-light leading-relaxed mb-0">
               {isEn
                 ? "We are a multi-campus church with a physical presence at the SEBIBE campus, Fusagasugá, Silvania, and Ibagué; we also have a virtual community you can be part of from wherever you are."
                 : "Somos una iglesia multicampus con presencia física en el campus del SEBIBE, Fusagasugá, Silvania e Ibagué; también tenemos una comunidad virtual de la cual puedes hacer parte desde el lugar donde te encuentres."}
             </p>
           </div>
 
-          {/* Grid de Sedes */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 sm:gap-5 mb-10 sm:mb-12">
+          <SwipeHint
+            isEn={isEn}
+            onPrev={() => scrollSlider(campusesRef, -1)}
+            onNext={() => scrollSlider(campusesRef, 1)}
+          />
+
+          {/* Carrusel horizontal en móvil / Grid 5 columnas en desktop */}
+          <div
+            ref={campusesRef}
+            className="flex overflow-x-auto snap-x snap-mandatory no-scrollbar gap-4 -mx-4 px-4 pb-2 mb-8 sm:mb-12 lg:grid lg:grid-cols-5 lg:gap-5 lg:overflow-visible lg:mx-0 lg:px-0 lg:pb-0"
+          >
             {campuses.map((campus, index) => (
               <motion.div
                 key={campus.name}
@@ -511,14 +620,14 @@ export default function ImpactoRiverClient() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: index * 0.06 }}
-                className={`rounded-2xl p-6 border transition-all ${
+                className={`w-[74vw] sm:w-[270px] lg:w-auto shrink-0 snap-center rounded-2xl p-5 sm:p-6 border transition-all ${
                   campus.isVirtual
                     ? "bg-[#162035] text-white border-[#244cab]/40 shadow-lg"
                     : "bg-white text-[#202e48] border-[#d5d4ca]/80 hover:border-[#244cab]/50 shadow-sm"
                 }`}
               >
                 <div
-                  className={`w-10 h-10 rounded-xl flex items-center justify-center mb-4 ${
+                  className={`w-10 h-10 rounded-xl flex items-center justify-center mb-3 sm:mb-4 ${
                     campus.isVirtual
                       ? "bg-[#244cab]/30 text-[#93c5fd]"
                       : "bg-[#244cab]/10 text-[#244cab]"
@@ -564,10 +673,10 @@ export default function ImpactoRiverClient() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="rounded-3xl bg-white border border-[#d5d4ca] p-6 sm:p-8 lg:p-10 shadow-sm flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6"
+            className="rounded-3xl bg-white border border-[#d5d4ca] p-5 sm:p-8 lg:p-10 shadow-sm flex flex-col lg:flex-row items-start lg:items-center justify-between gap-5 sm:gap-6"
           >
             <div className="max-w-2xl">
-              <h3 className="font-serif text-2xl sm:text-3xl text-[#202e48] font-normal leading-snug mb-2">
+              <h3 className="font-serif text-xl sm:text-3xl text-[#202e48] font-normal leading-snug mb-2">
                 {isEn
                   ? "Write to us and learn more about our gatherings, groups, and programs."
                   : "Escríbenos y conoce más de nuestras reuniones, grupos y programas."}
@@ -583,7 +692,7 @@ export default function ImpactoRiverClient() {
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="shrink-0 inline-flex items-center gap-3 bg-[#1ea952] hover:bg-[#178f44] text-white hover:text-white font-sans font-semibold text-base px-7 py-4 rounded-full shadow-lg shadow-[#1ea952]/25 transition-all hover:scale-[1.03]"
+              className="shrink-0 inline-flex items-center gap-3 bg-[#1ea952] hover:bg-[#178f44] text-white hover:text-white font-sans font-semibold text-sm sm:text-base px-6 sm:px-7 py-3.5 sm:py-4 rounded-full shadow-lg shadow-[#1ea952]/25 transition-all hover:scale-[1.03]"
             >
               <WhatsAppIcon className="w-5 h-5" />
               <span>
@@ -599,7 +708,7 @@ export default function ImpactoRiverClient() {
       ───────────────────────────────────────────────────────── */}
       <section
         id="visita"
-        className="relative w-full py-16 sm:py-24 bg-[#eae7dc] border-b border-[#d5d4ca]/70"
+        className="relative w-full py-12 sm:py-24 bg-[#eae7dc] border-b border-[#d5d4ca]/70"
       >
         <div className="max-w-[1400px] mx-auto px-4 sm:px-8 lg:px-16">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
@@ -613,10 +722,10 @@ export default function ImpactoRiverClient() {
                   muted
                   playsInline
                   controls
-                  className="block w-full max-h-[540px] object-contain bg-black"
+                  className="block w-full max-h-[420px] sm:max-h-[540px] object-contain bg-black"
                 />
-                <div className="px-6 py-4 text-white">
-                  <span className="font-serif text-lg sm:text-xl">
+                <div className="px-5 sm:px-6 py-3.5 sm:py-4 text-white">
+                  <span className="font-serif text-base sm:text-xl">
                     {isEn
                       ? "How to get here · Silvania Campus"
                       : "Cómo llegar · Sede Silvania"}
@@ -627,22 +736,22 @@ export default function ImpactoRiverClient() {
 
             {/* Horarios y dirección */}
             <div className="lg:col-span-6">
-              <span className="text-[#244cab] font-sans font-bold tracking-[0.2em] uppercase text-xs sm:text-sm mb-2.5 block">
+              <span className="text-[#244cab] font-sans font-bold tracking-[0.2em] uppercase text-xs sm:text-sm mb-2 block">
                 {isEn ? "PLAN YOUR VISIT" : "PLANIFICA TU VISITA"}
               </span>
-              <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl text-[#202e48] font-normal tracking-tight mb-8">
+              <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl text-[#202e48] font-normal tracking-tight mb-6 sm:mb-8">
                 {isEn
                   ? "We'll see you this weekend."
                   : "Te esperamos este fin de semana."}
               </h2>
 
               <div className="divide-y divide-[#c7c6bb]">
-                <div className="py-5 flex items-start gap-4">
+                <div className="py-4 sm:py-5 flex items-start gap-4">
                   <div className="w-10 h-10 rounded-xl bg-white text-[#244cab] flex items-center justify-center shrink-0 border border-[#d5d4ca]">
                     <Clock className="w-5 h-5" />
                   </div>
                   <div>
-                    <span className="text-xs font-sans font-semibold uppercase tracking-[0.14em] text-[#785438] block mb-1.5">
+                    <span className="text-xs font-sans font-semibold uppercase tracking-[0.14em] text-[#785438] block mb-1">
                       {isEn ? "Service Times" : "Horarios"}
                     </span>
                     <p className="font-sans text-sm sm:text-base text-[#555d66] leading-relaxed mb-0">
@@ -663,12 +772,12 @@ export default function ImpactoRiverClient() {
                   </div>
                 </div>
 
-                <div className="py-5 flex items-start gap-4">
+                <div className="py-4 sm:py-5 flex items-start gap-4">
                   <div className="w-10 h-10 rounded-xl bg-white text-[#244cab] flex items-center justify-center shrink-0 border border-[#d5d4ca]">
                     <MapPin className="w-5 h-5" />
                   </div>
                   <div>
-                    <span className="text-xs font-sans font-semibold uppercase tracking-[0.14em] text-[#785438] block mb-1.5">
+                    <span className="text-xs font-sans font-semibold uppercase tracking-[0.14em] text-[#785438] block mb-1">
                       {isEn
                         ? "Location · Silvania Campus"
                         : "Ubicación · Sede Silvania"}
@@ -700,16 +809,16 @@ export default function ImpactoRiverClient() {
       </section>
 
       {/* ─────────────────────────────────────────────────────────
-          5. NUESTROS VALORES — ACRÓSTICO I·M·P·A·C·T·O
+          5. NUESTROS VALORES — ACRÓSTICO I·M·P·A·C·T·O (Horizontal en móvil)
       ───────────────────────────────────────────────────────── */}
       <section
         id="valores"
-        className="relative w-full py-16 sm:py-24 md:py-28 bg-white border-b border-[#d5d4ca]/60"
+        className="relative w-full py-12 sm:py-24 md:py-28 bg-white border-b border-[#d5d4ca]/60"
       >
         <div className="max-w-[1400px] mx-auto px-4 sm:px-8 lg:px-16">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-14">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-6 sm:mb-12">
             <div className="max-w-2xl">
-              <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-[#202e48] font-normal tracking-tight mb-3">
+              <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-[#202e48] font-normal tracking-tight mb-2 sm:mb-3">
                 {isEn ? "Our Values." : "Nuestros Valores."}
               </h2>
               <p className="font-sans text-sm sm:text-lg text-[#555d66] font-light leading-relaxed mb-0">
@@ -719,19 +828,32 @@ export default function ImpactoRiverClient() {
               </p>
             </div>
 
+            {/* Letras clicables para saltar directo a cada valor */}
             <div className="flex items-center gap-1.5 sm:gap-2">
-              {valuesImpacto.map((item) => (
-                <span
+              {valuesImpacto.map((item, idx) => (
+                <button
+                  type="button"
                   key={item.letter}
-                  className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-[#f5f3ec] border border-[#d5d4ca] font-serif text-lg sm:text-xl text-[#244cab] font-semibold flex items-center justify-center"
+                  onClick={() => scrollToValue(idx)}
+                  aria-label={isEn ? item.titleEn : item.title}
+                  className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-[#f5f3ec] hover:bg-[#244cab] hover:text-white border border-[#d5d4ca] font-serif text-lg sm:text-xl text-[#244cab] font-semibold flex items-center justify-center transition-colors"
                 >
                   {item.letter}
-                </span>
+                </button>
               ))}
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+          <SwipeHint
+            isEn={isEn}
+            onPrev={() => scrollSlider(valuesRef, -1)}
+            onNext={() => scrollSlider(valuesRef, 1)}
+          />
+
+          <div
+            ref={valuesRef}
+            className="flex overflow-x-auto snap-x snap-mandatory no-scrollbar gap-4 -mx-4 px-4 pb-2 lg:grid lg:grid-cols-3 lg:gap-6 lg:overflow-visible lg:mx-0 lg:px-0 lg:pb-0"
+          >
             {valuesImpacto.map((item, index) => (
               <motion.article
                 key={item.letter}
@@ -739,14 +861,14 @@ export default function ImpactoRiverClient() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: index * 0.05 }}
-                className={`rounded-2xl sm:rounded-3xl p-6 sm:p-7 border border-[#d5d4ca]/80 bg-[#faf9f6] hover:border-[#244cab]/50 transition-all group ${
+                className={`w-[82vw] sm:w-[340px] lg:w-auto shrink-0 snap-center rounded-2xl sm:rounded-3xl p-5 sm:p-7 border border-[#d5d4ca]/80 bg-[#faf9f6] hover:border-[#244cab]/50 transition-all group ${
                   index === valuesImpacto.length - 1
-                    ? "md:col-span-2 lg:col-span-3 lg:max-w-xl"
+                    ? "lg:col-span-3 lg:max-w-xl"
                     : ""
                 }`}
               >
                 <div className="flex items-center gap-4 mb-3">
-                  <span className="w-12 h-12 rounded-2xl bg-[#244cab] text-white font-serif text-2xl font-semibold flex items-center justify-center shrink-0 shadow-sm">
+                  <span className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-[#244cab] text-white font-serif text-xl sm:text-2xl font-semibold flex items-center justify-center shrink-0 shadow-sm">
                     {item.letter}
                   </span>
                   <h3 className="font-serif text-xl sm:text-2xl text-[#202e48] group-hover:text-[#244cab] transition-colors">
@@ -763,14 +885,14 @@ export default function ImpactoRiverClient() {
       </section>
 
       {/* ─────────────────────────────────────────────────────────
-          6. NUESTROS CINCO ENFOQUES MINISTERIALES
+          6. NUESTROS CINCO ENFOQUES MINISTERIALES (Horizontal en móvil)
       ───────────────────────────────────────────────────────── */}
       <section
         id="enfoques"
-        className="relative w-full py-16 sm:py-24 md:py-28 bg-[#f5f3ec] border-b border-[#d5d4ca]/60"
+        className="relative w-full py-12 sm:py-24 md:py-28 bg-[#f5f3ec] border-b border-[#d5d4ca]/60"
       >
         <div className="max-w-[1400px] mx-auto px-4 sm:px-8 lg:px-16">
-          <div className="max-w-3xl mb-10 sm:mb-14">
+          <div className="max-w-3xl mb-6 sm:mb-12">
             <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-[#202e48] font-normal tracking-tight">
               {isEn
                 ? "Our Five Ministry Focuses."
@@ -778,7 +900,16 @@ export default function ImpactoRiverClient() {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 sm:gap-5">
+          <SwipeHint
+            isEn={isEn}
+            onPrev={() => scrollSlider(focusesRef, -1)}
+            onNext={() => scrollSlider(focusesRef, 1)}
+          />
+
+          <div
+            ref={focusesRef}
+            className="flex overflow-x-auto snap-x snap-mandatory no-scrollbar gap-4 -mx-4 px-4 pb-2 lg:grid lg:grid-cols-5 lg:gap-5 lg:overflow-visible lg:mx-0 lg:px-0 lg:pb-0"
+          >
             {ministryFocuses.map((focus, index) => {
               const Icon = focus.Icon;
               return (
@@ -788,11 +919,11 @@ export default function ImpactoRiverClient() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: index * 0.06 }}
-                  className="rounded-2xl bg-white border border-[#d5d4ca]/80 p-6 flex flex-col justify-between hover:border-[#244cab]/50 hover:shadow-md transition-all"
+                  className="w-[72vw] sm:w-[260px] lg:w-auto shrink-0 snap-center rounded-2xl bg-white border border-[#d5d4ca]/80 p-5 sm:p-6 flex flex-col justify-between hover:border-[#244cab]/50 hover:shadow-md transition-all"
                 >
                   <div>
-                    <div className="flex items-center justify-between mb-5">
-                      <div className="w-11 h-11 rounded-xl bg-[#244cab]/10 text-[#244cab] flex items-center justify-center">
+                    <div className="flex items-center justify-between mb-4 sm:mb-5">
+                      <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-[#244cab]/10 text-[#244cab] flex items-center justify-center">
                         <Icon className="w-5 h-5" />
                       </div>
                       <span className="font-serif text-2xl text-[#d5d4ca] font-normal">
@@ -816,47 +947,57 @@ export default function ImpactoRiverClient() {
       </section>
 
       {/* ─────────────────────────────────────────────────────────
-          7. NUESTRO PROCESO (Deep Signature Navy Band)
+          7. NUESTRO PROCESO (Flujo horizontal en móvil y desktop)
       ───────────────────────────────────────────────────────── */}
       <section
         id="proceso"
-        className="relative w-full py-16 sm:py-24 md:py-32 bg-[#162035] text-white overflow-hidden"
+        className="relative w-full py-12 sm:py-24 md:py-32 bg-[#162035] text-white overflow-hidden"
       >
         <div className="absolute inset-0 pointer-events-none">
           <div className="absolute top-1/2 left-1/3 -translate-y-1/2 w-[560px] h-[560px] bg-[#244cab]/20 rounded-full blur-[140px]" />
         </div>
 
         <div className="relative z-10 max-w-[1400px] mx-auto px-4 sm:px-8 lg:px-16">
-          <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+          <div className="text-left lg:text-center max-w-3xl lg:mx-auto mb-6 sm:mb-14">
             <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-white font-normal tracking-tight">
               {isEn ? "Our Process." : "Nuestro Proceso."}
             </h2>
           </div>
 
-          {/* Flujo de 5 pasos */}
-          <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-center gap-3 sm:gap-4 mb-12 sm:mb-16">
+          <SwipeHint
+            isEn={isEn}
+            dark
+            onPrev={() => scrollSlider(processRef, -1)}
+            onNext={() => scrollSlider(processRef, 1)}
+          />
+
+          {/* Flujo horizontal deslizable en móvil / centrado en desktop */}
+          <div
+            ref={processRef}
+            className="flex flex-row items-center overflow-x-auto snap-x snap-mandatory no-scrollbar gap-3 sm:gap-4 -mx-4 px-4 pb-2 lg:mx-0 lg:px-0 lg:pb-0 lg:justify-center lg:overflow-visible mb-8 sm:mb-14"
+          >
             {processSteps.map((step, index) => (
               <div
                 key={step.label}
-                className="flex flex-col lg:flex-row items-center gap-3 sm:gap-4"
+                className="flex flex-row items-center gap-3 sm:gap-4 shrink-0 snap-center"
               >
                 <motion.div
                   initial={{ opacity: 0, y: 18 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.45, delay: index * 0.08 }}
-                  className="w-full lg:w-auto min-w-[170px] rounded-2xl bg-white/10 backdrop-blur-sm border border-white/15 px-6 py-5 text-center hover:bg-white/15 transition-colors"
+                  className="min-w-[155px] sm:min-w-[170px] rounded-2xl bg-white/10 backdrop-blur-sm border border-white/15 px-5 sm:px-6 py-4 sm:py-5 text-center hover:bg-white/15 transition-colors"
                 >
                   <span className="font-mono text-xs tracking-widest text-[#93c5fd] block mb-1">
                     {isEn ? `STEP ${step.number}` : `PASO ${step.number}`}
                   </span>
-                  <span className="font-serif text-2xl sm:text-3xl text-white font-normal">
+                  <span className="font-serif text-xl sm:text-3xl text-white font-normal">
                     {isEn ? step.labelEn : step.label}
                   </span>
                 </motion.div>
 
                 {index < processSteps.length - 1 && (
-                  <ArrowRight className="w-5 h-5 text-[#60a5fa] rotate-90 lg:rotate-0 shrink-0" />
+                  <ArrowRight className="w-5 h-5 text-[#60a5fa] shrink-0" />
                 )}
               </div>
             ))}
@@ -867,7 +1008,7 @@ export default function ImpactoRiverClient() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="text-center font-serif italic text-xl sm:text-2xl md:text-3xl text-white/95 font-light max-w-3xl mx-auto"
+            className="text-left lg:text-center font-serif italic text-lg sm:text-2xl md:text-3xl text-white/95 font-light max-w-3xl lg:mx-auto"
           >
             {isEn
               ? "“Disciples who make disciples and transform generations.”"
@@ -877,20 +1018,20 @@ export default function ImpactoRiverClient() {
       </section>
 
       {/* ─────────────────────────────────────────────────────────
-          8. NUESTRA DECLARACIÓN DE FE PRÁCTICA (14 Puntos)
+          8. NUESTRA DECLARACIÓN DE FE PRÁCTICA (Carrusel horizontal en móvil)
       ───────────────────────────────────────────────────────── */}
       <section
         id="declaracion-de-fe"
-        className="relative w-full py-16 sm:py-24 md:py-32 bg-white"
+        className="relative w-full py-12 sm:py-24 md:py-32 bg-white"
       >
         <div className="max-w-[1400px] mx-auto px-4 sm:px-8 lg:px-16">
-          <div className="max-w-4xl mb-12 sm:mb-16">
-            <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-[#202e48] font-normal tracking-tight mb-5">
+          <div className="max-w-4xl mb-8 sm:mb-14">
+            <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-[#202e48] font-normal tracking-tight mb-4 sm:mb-5">
               {isEn
                 ? "Our Practical Statement of Faith."
                 : "Nuestra Declaración de Fe Práctica."}
             </h2>
-            <p className="font-sans text-base sm:text-lg md:text-xl text-[#555d66] font-light leading-relaxed mb-0">
+            <p className="font-sans text-sm sm:text-lg md:text-xl text-[#555d66] font-light leading-relaxed mb-0">
               {isEn
                 ? "We are a Christ-centered church, grounded in the Bible and led by the Holy Spirit. We believe in salvation by grace through faith in Jesus Christ, in the transformation of the believer, in the power of prayer, in the importance of Christian community, and in the church's calling to bring hope to the world."
                 : "Somos una iglesia centrada en Cristo, fundamentada en la Biblia y guiada por el Espíritu Santo. Creemos en la salvación por gracia mediante la fe en Jesucristo, en la transformación del creyente, en el poder de la oración, en la importancia de la comunidad cristiana y en el llamado de la iglesia a llevar esperanza al mundo."}
@@ -898,15 +1039,25 @@ export default function ImpactoRiverClient() {
           </div>
 
           {/* Subtítulo Creemos */}
-          <div className="flex items-center gap-4 mb-8 sm:mb-10">
-            <span className="font-serif text-2xl sm:text-3xl tracking-[0.22em] uppercase text-[#202e48]">
+          <div className="flex items-center gap-4 mb-5 sm:mb-10">
+            <span className="font-serif text-xl sm:text-3xl tracking-[0.22em] uppercase text-[#202e48]">
               {isEn ? "We Believe" : "Creemos"}
             </span>
             <span className="h-px bg-[#d5d4ca] flex-1" />
           </div>
 
-          {/* Lista de los 14 puntos */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+          <SwipeHint
+            isEn={isEn}
+            hideAbove="md:hidden"
+            onPrev={() => scrollSlider(faithRef, -1)}
+            onNext={() => scrollSlider(faithRef, 1)}
+          />
+
+          {/* Carrusel horizontal en móvil (1 tarjeta de alto en vez de 14 apiladas) / Grid 2 col en md+ */}
+          <div
+            ref={faithRef}
+            className="flex overflow-x-auto snap-x snap-mandatory no-scrollbar gap-4 -mx-4 px-4 pb-2 md:grid md:grid-cols-2 md:gap-5 md:overflow-visible md:mx-0 md:px-0 md:pb-0"
+          >
             {faithPoints.map((point, index) => (
               <motion.div
                 key={index}
@@ -914,12 +1065,17 @@ export default function ImpactoRiverClient() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: (index % 4) * 0.05 }}
-                className="rounded-2xl border border-[#d5d4ca]/80 bg-[#faf9f6] p-5 sm:p-6 flex items-start gap-4 hover:border-[#244cab]/40 transition-colors"
+                className="w-[84vw] sm:w-[380px] md:w-auto shrink-0 snap-center rounded-2xl border border-[#d5d4ca]/80 bg-[#faf9f6] p-5 sm:p-6 flex flex-col justify-between gap-3 md:flex-row md:items-start md:gap-4 hover:border-[#244cab]/40 transition-colors"
               >
-                <span className="font-serif text-lg sm:text-xl font-semibold text-[#244cab] bg-[#244cab]/10 w-10 h-10 rounded-xl flex items-center justify-center shrink-0">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <p className="font-sans text-sm sm:text-base text-[#202e48]/90 font-normal leading-relaxed mb-0 pt-1">
+                <div className="flex items-center justify-between md:block shrink-0">
+                  <span className="font-serif text-lg sm:text-xl font-semibold text-[#244cab] bg-[#244cab]/10 w-10 h-10 rounded-xl flex items-center justify-center">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <span className="md:hidden text-xs font-mono text-[#555d66]">
+                    {String(index + 1).padStart(2, "0")} / 14
+                  </span>
+                </div>
+                <p className="font-sans text-sm sm:text-base text-[#202e48]/90 font-normal leading-relaxed mb-0 md:pt-1 flex-1">
                   {isEn ? point.en : point.es}
                 </p>
               </motion.div>

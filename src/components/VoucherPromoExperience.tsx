@@ -270,20 +270,28 @@ export function VoucherPromoSection() {
           <ViveTuLlamadoVoucherCard />
         </div>
 
-        <div className="mt-14 grid grid-cols-1 gap-8 border-t border-[#d5d4ca] pt-8 md:grid-cols-3">
-          {steps.map((step) => (
-            <div key={step.index} className="space-y-1.5">
-              <p className="text-[11px] font-semibold tracking-[0.2em] text-[#1E3A8A]">
-                {step.index}
-              </p>
-              <h3 className="font-serif text-xl font-normal text-[#202e48]">
-                {step.title}
-              </h3>
-              <p className="text-sm leading-relaxed text-[#555d66]">
-                {step.description}
-              </p>
-            </div>
-          ))}
+        <div className="mt-10 sm:mt-14 border-t border-[#d5d4ca] pt-6 sm:pt-8">
+          <p className="mb-3 text-xs font-medium text-[#1E3A8A] md:hidden">
+            {isEn ? "Swipe sideways →" : "Desliza hacia los lados →"}
+          </p>
+          <div className="flex overflow-x-auto snap-x snap-mandatory no-scrollbar gap-4 -mx-6 px-6 pb-2 md:grid md:grid-cols-3 md:gap-8 md:overflow-visible md:mx-0 md:px-0 md:pb-0">
+            {steps.map((step) => (
+              <div
+                key={step.index}
+                className="w-[78vw] sm:w-[290px] md:w-auto shrink-0 snap-center rounded-2xl md:rounded-none border md:border-0 border-[#d5d4ca]/80 bg-white md:bg-transparent p-5 md:p-0 space-y-1.5"
+              >
+                <p className="text-[11px] font-semibold tracking-[0.2em] text-[#1E3A8A]">
+                  {step.index}
+                </p>
+                <h3 className="font-serif text-xl font-normal text-[#202e48]">
+                  {step.title}
+                </h3>
+                <p className="text-sm leading-relaxed text-[#555d66] mb-0">
+                  {step.description}
+                </p>
+              </div>
+            ))}
+          </div>
         </div>
 
         <div className="mt-10 flex flex-wrap items-center justify-center gap-4">

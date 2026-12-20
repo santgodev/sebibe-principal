@@ -105,7 +105,9 @@ export default function Footer() {
 
           {/* Contact */}
           <div>
-            <h4 className={styles.colTitle}>Contacto</h4>
+            <h4 className={styles.colTitle}>
+              {t("contacto", "Contacto", "Contact")}
+            </h4>
             <ul className={styles.linkList}>
               <li className={styles.contactItem}>
                 <span className={styles.icon}>📍</span>

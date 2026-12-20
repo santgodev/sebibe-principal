@@ -61,7 +61,7 @@ export default function Navbar() {
             SEBIBE
             <span className={`font-normal text-[0.65rem] md:text-xs tracking-widest uppercase mt-1 transition-colors ${
               isSolidHeader ? "text-[#555d66]" : "text-white/80"
-            }`}>Seminario Bíblico</span>
+            }`}>{t("nav_subtitle", "Seminario Bíblico", "Biblical Seminary")}</span>
           </span>
         </Link>
 
@@ -118,7 +118,7 @@ export default function Navbar() {
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
               </svg>
-              Campus Virtual
+              {t("campus_virtual", "Campus Virtual", "Virtual Campus")}
             </Link>
 
             <Link 
@@ -192,7 +192,7 @@ export default function Navbar() {
                     <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
                   </svg>
                 </div>
-                <span>Entrar al Campus Virtual</span>
+                <span>{t("entrar_campus_virtual", "Entrar al Campus Virtual", "Enter Virtual Campus")}</span>
               </Link>
 
               <div className="flex flex-col gap-4 mt-3">

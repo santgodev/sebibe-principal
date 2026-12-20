@@ -82,6 +82,9 @@ export const metadata: Metadata = {
     icon: "/assets/images/brand/logo-main.png",
     apple: "/assets/images/brand/logo-main.png",
   },
+  other: {
+    google: "notranslate",
+  },
 };
 
 import Navbar from "@/components/Navbar";
@@ -96,7 +99,8 @@ export default function RootLayout({
   return (
     <html
       lang="es"
-      className={`${outfit.variable} ${inter.variable} ${playfair.variable} ${pacifico.variable} ${montserrat.variable} ${lora.variable}`}
+      translate="no"
+      className={`notranslate ${outfit.variable} ${inter.variable} ${playfair.variable} ${pacifico.variable} ${montserrat.variable} ${lora.variable}`}
       suppressHydrationWarning
     >
       <body suppressHydrationWarning>

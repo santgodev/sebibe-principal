@@ -1,15 +1,19 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { useLanguage } from "@/context/LanguageContext";
 
 export interface ArcCardItem {
   num: string;
   title: string;
   subtitle: string;
+  subtitleEn?: string;
   desc: string;
+  descEn?: string;
   btnText: string;
+  btnTextEn?: string;
   link: string;
   bg: string;
   accent: string;
@@ -21,8 +25,12 @@ const defaultArcCards: ArcCardItem[] = [
     num: "01",
     title: "2008",
     subtitle: "AÑO DE FUNDACIÓN",
+    subtitleEn: "FOUNDING YEAR",
     desc: "Nacidos con la visión de capacitar ministros, pastores y líderes fundamentados en la verdad inmutable de las Escrituras.",
+    descEn:
+      "Born with the vision of equipping ministers, pastors, and leaders grounded in the unchanging truth of Scripture.",
     btnText: "CONOCE MÁS",
+    btnTextEn: "LEARN MORE",
     link: "#historia",
     bg: "linear-gradient(165deg, #ffffff 0%, #fbf7ee 30%, #f3e5d3 65%, #dec2a4 100%)",
     accent: "#785438",
@@ -32,8 +40,12 @@ const defaultArcCards: ArcCardItem[] = [
     num: "02",
     title: "+100",
     subtitle: "LÍDERES FORMADOS",
+    subtitleEn: "LEADERS EQUIPPED",
     desc: "Ministros, directores pastorales y plantadores de iglesias sirviendo activamente en Colombia y el mundo.",
+    descEn:
+      "Ministers, pastoral directors, and church planters actively serving in Colombia and around the world.",
     btnText: "CONOCE MÁS",
+    btnTextEn: "LEARN MORE",
     link: "/estudiantes",
     bg: "linear-gradient(165deg, #ffffff 0%, #eff5ff 30%, #d8e5fd 65%, #abc8fa 100%)",
     accent: "#244cab",
@@ -43,8 +55,12 @@ const defaultArcCards: ArcCardItem[] = [
     num: "03",
     title: "Campus",
     subtitle: "FUSAGASUGÁ (2012)",
+    subtitleEn: "FUSAGASUGÁ (2012)",
     desc: "Sede campestre propia adquirida en 2012: capilla de adoración, biblioteca, aulas y espacios dedicados a la búsqueda de Dios.",
+    descEn:
+      "Countryside campus acquired in 2012: worship chapel, library, classrooms, and spaces dedicated to seeking God.",
     btnText: "CONOCE MÁS",
+    btnTextEn: "LEARN MORE",
     link: "/#instalaciones",
     bg: "linear-gradient(165deg, #ffffff 0%, #f8f6f0 30%, #eee9dd 65%, #d9d0bf 100%)",
     accent: "#202e48",
@@ -54,8 +70,12 @@ const defaultArcCards: ArcCardItem[] = [
     num: "04",
     title: "FETP",
     subtitle: "IGLESIA DE DIOS",
+    subtitleEn: "CHURCH OF GOD",
     desc: "Acreditación y respaldo institucional de la Iglesia de Dios en Colombia a través de la Facultad de Educación Teológica Pentecostal.",
+    descEn:
+      "Institutional accreditation and backing from the Church of God in Colombia through the Faculty of Theological and Pastoral Studies.",
     btnText: "CONOCE MÁS",
+    btnTextEn: "LEARN MORE",
     link: "https://wa.me/573144787072",
     bg: "linear-gradient(165deg, #ffffff 0%, #f3f6fa 30%, #dce5f2 65%, #b6cae2 100%)",
     accent: "#202e48",
@@ -87,6 +107,8 @@ export default function ArcCarousel({
 }: {
   cards?: ArcCardItem[];
 }) {
+  const { language } = useLanguage();
+  const isEn = language === "en";
   const [activeIndex, setActiveIndex] = useState(1);
   const [isMobile, setIsMobile] = useState(false);
   const [touchStart, setTouchStart] = useState<number | null>(null);
@@ -109,7 +131,6 @@ export default function ArcCarousel({
     setActiveIndex((prev) => (prev > 0 ? prev - 1 : cards.length - 1));
   };
 
-  // Touch swipe support
   const minSwipeDistance = 45;
   const onTouchStart = (e: React.TouchEvent) => {
     setTouchEnd(null);
@@ -134,7 +155,6 @@ export default function ArcCarousel({
 
   return (
     <div className="w-full relative flex flex-col items-center select-none py-6 sm:py-10">
-      {/* Arc Carousel Stage */}
       <div
         className="w-full relative h-[410px] sm:h-[460px] flex items-center justify-center overflow-hidden touch-pan-y"
         onTouchStart={onTouchStart}
@@ -180,7 +200,6 @@ export default function ArcCarousel({
                 }}
                 onClick={() => setActiveIndex(index)}
               >
-                {/* Framer-Style Card with SEBIBE Brand DNA */}
                 <div
                   className="w-full h-full rounded-[2rem] sm:rounded-[2.25rem] p-5 sm:p-7 flex flex-col items-center text-center justify-between shadow-2xl shadow-black/10 border relative overflow-hidden backdrop-blur-sm transition-colors duration-300"
                   style={{
@@ -188,10 +207,8 @@ export default function ArcCarousel({
                     borderColor: `${card.accent}30`,
                   }}
                 >
-                  {/* Subtle inner top gleam */}
                   <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-white/50 to-transparent pointer-events-none" />
 
-                  {/* Top: Starburst Icon + Title */}
                   <div className="relative z-10 flex flex-col items-center">
                     <StarburstIcon color={card.accent} />
                     <h3 className="font-serif text-2xl sm:text-3xl font-semibold text-[#202e48] tracking-tight leading-tight">
@@ -204,16 +221,14 @@ export default function ArcCarousel({
                         color: card.accent,
                       }}
                     >
-                      {card.subtitle}
+                      {isEn && card.subtitleEn ? card.subtitleEn : card.subtitle}
                     </span>
                   </div>
 
-                  {/* Middle: Clean Description */}
                   <p className="relative z-10 font-sans text-xs sm:text-sm text-[#4b5563] font-normal leading-relaxed max-w-[210px] my-auto py-2">
-                    {card.desc}
+                    {isEn && card.descEn ? card.descEn : card.desc}
                   </p>
 
-                  {/* Bottom: Framer Pill Button */}
                   <div className="relative z-10 w-full pt-1">
                     <a
                       href={card.link}
@@ -228,7 +243,7 @@ export default function ArcCarousel({
                       }}
                       className="inline-flex items-center justify-center bg-white hover:bg-[#202e48] hover:text-white text-[#202e48] font-sans font-bold text-[11px] sm:text-xs uppercase tracking-wider py-2.5 sm:py-3 px-6 sm:px-7 rounded-full shadow-md shadow-black/10 border transition-all active:scale-95 hover:scale-105"
                     >
-                      {card.btnText}
+                      {isEn && card.btnTextEn ? card.btnTextEn : card.btnText}
                     </a>
                   </div>
                 </div>
@@ -237,11 +252,10 @@ export default function ArcCarousel({
           })}
         </div>
 
-        {/* Desktop / Tablet Left & Right Arrow Controls */}
         <button
           type="button"
           onClick={prevCard}
-          aria-label="Anterior"
+          aria-label={isEn ? "Previous" : "Anterior"}
           className="absolute left-2 sm:left-4 z-40 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/95 hover:bg-[#202e48] hover:text-white text-[#202e48] shadow-lg border border-[#d5d4ca] flex items-center justify-center transition-all hover:scale-110 active:scale-95 cursor-pointer"
         >
           <ChevronLeft className="w-5 h-5" />
@@ -250,20 +264,19 @@ export default function ArcCarousel({
         <button
           type="button"
           onClick={nextCard}
-          aria-label="Siguiente"
+          aria-label={isEn ? "Next" : "Siguiente"}
           className="absolute right-2 sm:right-4 z-40 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/95 hover:bg-[#202e48] hover:text-white text-[#202e48] shadow-lg border border-[#d5d4ca] flex items-center justify-center transition-all hover:scale-110 active:scale-95 cursor-pointer"
         >
           <ChevronRight className="w-5 h-5" />
         </button>
       </div>
 
-      {/* Modern Slide Indicators (Dots + Active Pill) */}
       <div className="flex items-center gap-2 mt-4 sm:mt-6 z-30">
         {cards.map((_, idx) => (
           <button
             key={idx}
             type="button"
-            aria-label={`Ver tarjeta ${idx + 1}`}
+            aria-label={isEn ? `View card ${idx + 1}` : `Ver tarjeta ${idx + 1}`}
             onClick={() => setActiveIndex(idx)}
             className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
               activeIndex === idx
@@ -276,4 +289,3 @@ export default function ArcCarousel({
     </div>
   );
 }
-

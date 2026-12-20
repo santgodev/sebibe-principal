@@ -22,7 +22,7 @@ export default function Navbar() {
   const navLinks = [
     { name: t("inicio") || "Inicio", href: "/" },
     { name: t("nosotros") || "Nosotros", href: "/nosotros" },
-    { name: "Iglesia", href: "/iglesias/impacto-river" },
+    { name: t("iglesia", "Iglesia", "Church"), href: "/iglesias/impacto-river" },
     { name: t("vive_tu_llamado") || "Vive tu Llamado", href: "/vive-tu-llamado" },
     { name: t("testimonios") || "Testimonios", href: "/estudiantes" },
   ];

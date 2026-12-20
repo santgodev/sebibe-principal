@@ -14,43 +14,57 @@ import {
   Compass,
   ExternalLink,
 } from "lucide-react";
-
-const WHATSAPP_URL =
-  "https://wa.me/573144787072?text=" +
-  encodeURIComponent(
-    "Hola, quiero conocer más sobre las reuniones, grupos y programas de Impacto River."
-  );
+import { useLanguage } from "@/context/LanguageContext";
 
 const campuses = [
   {
     name: "Campus SEBIBE",
+    nameEn: "SEBIBE Campus",
     type: "Sede Presencial",
-    detail: "Campus del Seminario Bíblico Internacional Berea, Vereda Bosachoque.",
+    typeEn: "In-Person Campus",
+    detail:
+      "Campus del Seminario Bíblico Internacional Berea, Vereda Bosachoque.",
+    detailEn: "Berea International Biblical Seminary campus, Vereda Bosachoque.",
     isVirtual: false,
   },
   {
     name: "Fusagasugá",
+    nameEn: "Fusagasugá",
     type: "Sede Presencial",
+    typeEn: "In-Person Campus",
     detail: "Presencia física y comunidad activa en la región del Sumapaz.",
+    detailEn: "Physical presence and active community in the Sumapaz region.",
     isVirtual: false,
   },
   {
     name: "Silvania",
+    nameEn: "Silvania",
     type: "Sede Presencial",
+    typeEn: "In-Person Campus",
     detail: "Carrera 6 # 9 - 11, diagonal a la Alcaldía de Silvania.",
+    detailEn: "Carrera 6 # 9 - 11, diagonally across from Silvania City Hall.",
     isVirtual: false,
   },
   {
     name: "Ibagué",
+    nameEn: "Ibagué",
     type: "Sede Presencial",
-    detail: "Reuniones presenciales, discipulado y extensión del Reino en el Tolima.",
+    typeEn: "In-Person Campus",
+    detail:
+      "Reuniones presenciales, discipulado y extensión del Reino en el Tolima.",
+    detailEn:
+      "In-person gatherings, discipleship, and Kingdom expansion in Tolima.",
     isVirtual: false,
   },
   {
     name: "Comunidad Virtual",
+    nameEn: "Virtual Community",
     type: "Conexión Online",
+    typeEn: "Online Connection",
     detail:
       "Una comunidad digital de la cual puedes hacer parte desde el lugar donde te encuentres.",
+    detailEn:
+      "A digital community you can be part of from wherever you are.",
     isVirtual: true,
   },
 ];
@@ -59,44 +73,65 @@ const valuesImpacto = [
   {
     letter: "I",
     title: "Influencia",
+    titleEn: "Influence",
     description:
       "Somos llamados a ser luz del mundo y sal de la tierra. Vivimos de manera que nuestras acciones reflejen a Cristo e inspiren a otros a seguirle.",
+    descriptionEn:
+      "We are called to be the light of the world and the salt of the earth. We live so that our actions reflect Christ and inspire others to follow Him.",
   },
   {
     letter: "M",
     title: "Multiplicación",
+    titleEn: "Multiplication",
     description:
       "Creemos en el crecimiento integral y en la formación de discípulos que hacen discípulos. Todo creyente está llamado a reproducir su fe en otros.",
+    descriptionEn:
+      "We believe in holistic growth and in forming disciples who make disciples. Every believer is called to reproduce their faith in others.",
   },
   {
     letter: "P",
     title: "Predicación",
+    titleEn: "Preaching",
     description:
       "Anunciamos el Evangelio con pasión, convicción y poder, creyendo que el mensaje de Cristo transforma vidas.",
+    descriptionEn:
+      "We proclaim the Gospel with passion, conviction, and power, believing that the message of Christ transforms lives.",
   },
   {
     letter: "A",
     title: "Amor",
+    titleEn: "Love (Amor)",
     description:
       "Amamos a Dios sobre todas las cosas y servimos a las personas con gracia, compasión y generosidad.",
+    descriptionEn:
+      "We love God above all things and serve people with grace, compassion, and generosity.",
   },
   {
     letter: "C",
     title: "Compañerismo",
+    titleEn: "Fellowship (Compañerismo)",
     description:
       "Somos una familia espiritual que crece en comunión, apoyo mutuo, discipulado y relaciones saludables.",
+    descriptionEn:
+      "We are a spiritual family growing in communion, mutual support, discipleship, and healthy relationships.",
   },
   {
     letter: "T",
     title: "Trabajo",
+    titleEn: "Work (Trabajo)",
     description:
       "Servimos con excelencia, responsabilidad y compromiso, entendiendo que toda labor realizada para Dios tiene valor eterno.",
+    descriptionEn:
+      "We serve with excellence, responsibility, and commitment, understanding that every work done for God has eternal value.",
   },
   {
     letter: "O",
     title: "Obediencia",
+    titleEn: "Obedience",
     description:
       "Vivimos sometidos a la voluntad de Dios, comprometidos con Su Palabra y con el cumplimiento de la Gran Comisión.",
+    descriptionEn:
+      "We live submitted to the will of God, committed to His Word and to fulfilling the Great Commission.",
   },
 ];
 
@@ -104,58 +139,110 @@ const ministryFocuses = [
   {
     number: "01",
     title: "Adoración",
+    titleEn: "Worship",
     description: "Honramos a Dios con toda nuestra vida.",
+    descriptionEn: "We honor God with our whole lives.",
     Icon: Flame,
   },
   {
     number: "02",
     title: "Discipulado",
+    titleEn: "Discipleship",
     description: "Formamos creyentes maduros y comprometidos.",
+    descriptionEn: "We form mature and committed believers.",
     Icon: BookOpen,
   },
   {
     number: "03",
     title: "Comunidad",
+    titleEn: "Community",
     description: "Construimos relaciones saludables y significativas.",
+    descriptionEn: "We build healthy and meaningful relationships.",
     Icon: Users,
   },
   {
     number: "04",
     title: "Servicio",
+    titleEn: "Service",
     description: "Utilizamos nuestros dones para bendecir a otros.",
+    descriptionEn: "We use our gifts to bless others.",
     Icon: HeartHandshake,
   },
   {
     number: "05",
     title: "Evangelismo",
+    titleEn: "Evangelism",
     description: "Compartimos el mensaje de Jesús con nuestra generación.",
+    descriptionEn: "We share the message of Jesus with our generation.",
     Icon: Compass,
   },
 ];
 
 const processSteps = [
-  { number: "01", label: "Conectar" },
-  { number: "02", label: "Crecer" },
-  { number: "03", label: "Servir" },
-  { number: "04", label: "Multiplicar" },
-  { number: "05", label: "Liderar" },
+  { number: "01", label: "Conectar", labelEn: "Connect" },
+  { number: "02", label: "Crecer", labelEn: "Grow" },
+  { number: "03", label: "Servir", labelEn: "Serve" },
+  { number: "04", label: "Multiplicar", labelEn: "Multiply" },
+  { number: "05", label: "Liderar", labelEn: "Lead" },
 ];
 
 const faithPoints = [
-  "En la inspiración verbal de la Biblia.",
-  "En un Dios que existe eternamente en tres personas, a saber: el Padre, el Hijo y el Espíritu Santo.",
-  "Que Jesucristo es el unigénito del Padre, concebido del Espíritu Santo y nacido de la virgen María. Que fue crucificado, sepultado y resucitó de entre los muertos. Que ascendió al cielo y está hoy a la diestra del Padre como nuestro Intercesor.",
-  "Que todos han pecado y han sido destituidos de la gloria de Dios, y que el arrepentimiento es ordenado por Dios para todos y necesario para el perdón de los pecados.",
-  "Que la justificación, la regeneración y el nuevo nacimiento se efectúan por fe en la sangre de Jesucristo.",
-  "En la santificación, siguiente al nuevo nacimiento, por fe en la sangre de Jesucristo, por medio de la Palabra y por el Espíritu Santo.",
-  "Que la santidad es la norma de vida, de Dios, para su pueblo.",
-  "En el bautismo con el Espíritu Santo, subsecuente a la limpieza del corazón.",
-  "En hablar en otras lenguas, como el Espíritu dirija a la persona, lo cual es la evidencia inicial del bautismo en el Espíritu Santo.",
-  "En el bautismo en agua por inmersión, y que todos los que se arrepienten deben ser bautizados en el nombre del Padre, del Hijo y del Espíritu Santo.",
-  "Que la sanidad divina es provista para todos en la expiación.",
-  "En la cena del Señor y el lavatorio de los pies de los santos.",
-  "En la segunda venida de Jesús antes del milenio. Primero, a resucitar a los justos muertos y arrebatar a los santos vivos hacia Él en el aire. Segundo, a reinar en la tierra por mil años.",
-  "En la resurrección corporal; vida eterna para los justos y castigo eterno para los inicuos.",
+  {
+    es: "En la inspiración verbal de la Biblia.",
+    en: "In the verbal inspiration of the Bible.",
+  },
+  {
+    es: "En un Dios que existe eternamente en tres personas, a saber: el Padre, el Hijo y el Espíritu Santo.",
+    en: "In one God eternally existing in three persons; namely, the Father, Son, and Holy Ghost.",
+  },
+  {
+    es: "Que Jesucristo es el unigénito del Padre, concebido del Espíritu Santo y nacido de la virgen María. Que fue crucificado, sepultado y resucitó de entre los muertos. Que ascendió al cielo y está hoy a la diestra del Padre como nuestro Intercesor.",
+    en: "That Jesus Christ is the only begotten Son of the Father, conceived of the Holy Ghost, and born of the Virgin Mary. That Jesus was crucified, buried, and raised from the dead. That He ascended to heaven and is today at the right hand of the Father as the Intercessor.",
+  },
+  {
+    es: "Que todos han pecado y han sido destituidos de la gloria de Dios, y que el arrepentimiento es ordenado por Dios para todos y necesario para el perdón de los pecados.",
+    en: "That all have sinned and come short of the glory of God and that repentance is commanded of God for all and necessary for forgiveness of sins.",
+  },
+  {
+    es: "Que la justificación, la regeneración y el nuevo nacimiento se efectúan por fe en la sangre de Jesucristo.",
+    en: "That justification, regeneration, and the new birth are wrought by faith in the blood of Jesus Christ.",
+  },
+  {
+    es: "En la santificación, siguiente al nuevo nacimiento, por fe en la sangre de Jesucristo, por medio de la Palabra y por el Espíritu Santo.",
+    en: "In sanctification subsequent to the new birth, through faith in the blood of Christ; through the Word, and by the Holy Ghost.",
+  },
+  {
+    es: "Que la santidad es la norma de vida, de Dios, para su pueblo.",
+    en: "Holiness to be God's standard of living for His people.",
+  },
+  {
+    es: "En el bautismo con el Espíritu Santo, subsecuente a la limpieza del corazón.",
+    en: "In the baptism with the Holy Ghost subsequent to a clean heart.",
+  },
+  {
+    es: "En hablar en otras lenguas, como el Espíritu dirija a la persona, lo cual es la evidencia inicial del bautismo en el Espíritu Santo.",
+    en: "In speaking with other tongues as the Spirit gives utterance and that it is the initial evidence of the baptism in the Holy Ghost.",
+  },
+  {
+    es: "En el bautismo en agua por inmersión, y que todos los que se arrepienten deben ser bautizados en el nombre del Padre, del Hijo y del Espíritu Santo.",
+    en: "In water baptism by immersion, and all who repent should be baptized in the name of the Father, and of the Son, and of the Holy Ghost.",
+  },
+  {
+    es: "Que la sanidad divina es provista para todos en la expiación.",
+    en: "Divine healing is provided for all in the atonement.",
+  },
+  {
+    es: "En la cena del Señor y el lavatorio de los pies de los santos.",
+    en: "In the Lord's Supper and washing of the saints' feet.",
+  },
+  {
+    es: "En la segunda venida de Jesús antes del milenio. Primero, a resucitar a los justos muertos y arrebatar a los santos vivos hacia Él en el aire. Segundo, a reinar en la tierra por mil años.",
+    en: "In the premillennial second coming of Jesus. First, to resurrect the righteous dead and to catch away the living saints to Him in the air. Second, to reign on the earth a thousand years.",
+  },
+  {
+    es: "En la resurrección corporal; vida eterna para los justos y castigo eterno para los inicuos.",
+    en: "In the bodily resurrection; eternal life for the righteous, and eternal punishment for the wicked.",
+  },
 ];
 
 function WhatsAppIcon({ className = "w-5 h-5" }: { className?: string }) {
@@ -172,6 +259,17 @@ function WhatsAppIcon({ className = "w-5 h-5" }: { className?: string }) {
 }
 
 export default function ImpactoRiverClient() {
+  const { language } = useLanguage();
+  const isEn = language === "en";
+
+  const whatsappUrl =
+    "https://wa.me/573144787072?text=" +
+    encodeURIComponent(
+      isEn
+        ? "Hello, I would like to learn more about Impacto River's gatherings, groups, and programs."
+        : "Hola, quiero conocer más sobre las reuniones, grupos y programas de Impacto River."
+    );
+
   return (
     <main
       id="main-content"
@@ -190,7 +288,7 @@ export default function ImpactoRiverClient() {
               className="flex items-center gap-2.5 text-[#244cab] text-xs sm:text-sm font-sans font-semibold tracking-[0.2em] uppercase mb-4 sm:mb-6"
             >
               <span className="w-2 h-2 rounded-full bg-[#244cab] animate-pulse" />
-              <span>IGLESIA</span>
+              <span>{isEn ? "CHURCH" : "IGLESIA"}</span>
             </motion.div>
 
             <motion.h1
@@ -208,8 +306,9 @@ export default function ImpactoRiverClient() {
               transition={{ duration: 0.7, delay: 0.14 }}
               className="font-serif italic text-xl sm:text-2xl md:text-3xl text-[#785438] leading-snug mb-6 sm:mb-8"
             >
-              &ldquo;Impactando vidas, formando discípulos y transformando
-              generaciones.&rdquo;
+              {isEn
+                ? "“Impacting lives, making disciples, and transforming generations.”"
+                : "“Impactando vidas, formando discípulos y transformando generaciones.”"}
             </motion.p>
 
             <motion.p
@@ -218,13 +317,9 @@ export default function ImpactoRiverClient() {
               transition={{ duration: 0.7, delay: 0.2 }}
               className="font-sans text-base sm:text-lg md:text-xl text-[#555d66] font-light leading-relaxed max-w-4xl mb-8"
             >
-              Es el sueño de Dios puesto en el corazón de jóvenes que colocan en
-              práctica los conocimientos aprendidos en las aulas en ambientes
-              reales; como iglesia existimos para glorificar a Dios formando
-              discípulos de Jesucristo que vivan bajo el poder del Espíritu
-              Santo, impacten su generación con el Evangelio, sirvan con amor,
-              crezcan en comunidad y cumplan la Gran Comisión mediante la
-              multiplicación de líderes, ministerios y nuevas iglesias.
+              {isEn
+                ? "It is God's dream placed in the hearts of young people who put into practice in real-world environments what they learn in the classroom. As a church, we exist to glorify God by forming disciples of Jesus Christ who live under the power of the Holy Spirit, impact their generation with the Gospel, serve with love, grow in community, and fulfill the Great Commission through the multiplication of leaders, ministries, and new churches."
+                : "Es el sueño de Dios puesto en el corazón de jóvenes que colocan en práctica los conocimientos aprendidos en las aulas en ambientes reales; como iglesia existimos para glorificar a Dios formando discípulos de Jesucristo que vivan bajo el poder del Espíritu Santo, impacten su generación con el Evangelio, sirvan con amor, crezcan en comunidad y cumplan la Gran Comisión mediante la multiplicación de líderes, ministerios y nuevas iglesias."}
             </motion.p>
 
             <motion.div
@@ -234,20 +329,24 @@ export default function ImpactoRiverClient() {
               className="flex flex-wrap items-center gap-3 sm:gap-4"
             >
               <a
-                href={WHATSAPP_URL}
+                href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2.5 bg-[#1ea952] hover:bg-[#178f44] text-white hover:text-white font-sans font-medium text-sm sm:text-base px-6 py-3.5 rounded-full shadow-lg shadow-[#1ea952]/25 transition-all hover:scale-[1.02]"
               >
                 <WhatsAppIcon className="w-5 h-5" />
-                <span>Escríbenos por WhatsApp</span>
+                <span>
+                  {isEn ? "Message us on WhatsApp" : "Escríbenos por WhatsApp"}
+                </span>
               </a>
 
               <a
                 href="#sedes"
                 className="inline-flex items-center gap-2 bg-white hover:bg-[#eae7dc] text-[#202e48] hover:text-[#202e48] border border-[#d5d4ca] font-sans font-medium text-sm sm:text-base px-6 py-3.5 rounded-full transition-all"
               >
-                <span>Conoce nuestras sedes</span>
+                <span>
+                  {isEn ? "Explore our campuses" : "Conoce nuestras sedes"}
+                </span>
                 <ArrowRight className="w-4 h-4" />
               </a>
 
@@ -255,7 +354,9 @@ export default function ImpactoRiverClient() {
                 href="#declaracion-de-fe"
                 className="inline-flex items-center gap-2 text-[#244cab] hover:text-[#1d3d8a] font-sans font-medium text-sm sm:text-base px-3 py-2 transition-colors"
               >
-                <span>Declaración de Fe</span>
+                <span>
+                  {isEn ? "Statement of Faith" : "Declaración de Fe"}
+                </span>
               </a>
             </motion.div>
           </div>
@@ -266,7 +367,11 @@ export default function ImpactoRiverClient() {
               <div className="nosotros-hero-main-img shadow-xl sm:shadow-2xl shadow-black/15 border border-[#d5d4ca]/80 group bg-[#eae7dc]">
                 <Image
                   src="/assets/images/gallery/community.jpg"
-                  alt="Comunidad joven de Impacto River"
+                  alt={
+                    isEn
+                      ? "Impacto River youth community"
+                      : "Comunidad joven de Impacto River"
+                  }
                   fill
                   sizes="(max-width: 1024px) 100vw, 58vw"
                   className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
@@ -280,7 +385,11 @@ export default function ImpactoRiverClient() {
               <div className="nosotros-hero-sub-img shadow-md sm:shadow-xl shadow-black/10 border border-[#d5d4ca]/80 group bg-[#eae7dc]">
                 <Image
                   src="/assets/images/gallery/capilla/adoracion-5.jpeg"
-                  alt="Oración y adoración en Impacto River"
+                  alt={
+                    isEn
+                      ? "Prayer and worship at Impacto River"
+                      : "Oración y adoración en Impacto River"
+                  }
                   fill
                   sizes="(max-width: 1024px) 50vw, 42vw"
                   className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
@@ -291,7 +400,11 @@ export default function ImpactoRiverClient() {
               <div className="nosotros-hero-sub-img shadow-md sm:shadow-xl shadow-black/10 border border-[#d5d4ca]/80 group bg-[#eae7dc]">
                 <Image
                   src="/assets/images/gallery/capilla/adoracion-4.jpeg"
-                  alt="Alabanza y presencia del Espíritu Santo"
+                  alt={
+                    isEn
+                      ? "Praise and presence of the Holy Spirit"
+                      : "Alabanza y presencia del Espíritu Santo"
+                  }
                   fill
                   sizes="(max-width: 1024px) 50vw, 42vw"
                   className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
@@ -310,7 +423,7 @@ export default function ImpactoRiverClient() {
         <div className="max-w-[1400px] mx-auto px-4 sm:px-8 lg:px-16">
           <div className="mb-10 sm:mb-16">
             <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-[#202e48] font-normal tracking-tight">
-              Nuestra Visión y Propósito.
+              {isEn ? "Our Vision & Purpose." : "Nuestra Visión y Propósito."}
             </h2>
           </div>
 
@@ -331,15 +444,13 @@ export default function ImpactoRiverClient() {
               </div>
 
               <h3 className="font-serif text-2xl sm:text-3xl text-[#202e48] font-normal">
-                Nuestra Visión.
+                {isEn ? "Our Vision." : "Nuestra Visión."}
               </h3>
 
               <blockquote className="font-serif text-lg sm:text-2xl text-[#202e48] font-light leading-relaxed italic border-l-2 border-[#244cab] pl-4 sm:pl-6 py-1 sm:py-2">
-                &ldquo;Ser una iglesia saludable, influyente y multiplicadora
-                que transforme familias, forme líderes íntegros y extienda el
-                Reino de Dios en la región del Sumapaz y en nuestro país,
-                reflejando el carácter de Cristo y el poder del
-                Evangelio.&rdquo;
+                {isEn
+                  ? "“To be a healthy, influential, and multiplying church that transforms families, forms leaders of integrity, and extends the Kingdom of God in the Sumapaz region and across our nation, reflecting the character of Christ and the power of the Gospel.”"
+                  : "“Ser una iglesia saludable, influyente y multiplicadora que transforme familias, forme líderes íntegros y extienda el Reino de Dios en la región del Sumapaz y en nuestro país, reflejando el carácter de Cristo y el poder del Evangelio.”"}
               </blockquote>
             </motion.div>
 
@@ -359,13 +470,13 @@ export default function ImpactoRiverClient() {
               </div>
 
               <h3 className="font-serif text-2xl sm:text-3xl text-[#202e48] font-normal">
-                Nuestro Propósito.
+                {isEn ? "Our Purpose." : "Nuestro Propósito."}
               </h3>
 
               <blockquote className="font-serif text-lg sm:text-2xl text-[#202e48] font-light leading-relaxed italic border-l-2 border-[#785438] pl-4 sm:pl-6 py-1 sm:py-2">
-                &ldquo;Conectar a las personas con Dios, formar discípulos
-                comprometidos y desarrollar una comunidad que viva para adorar,
-                servir, crecer y alcanzar a otros para Cristo.&rdquo;
+                {isEn
+                  ? "“To connect people with God, form committed disciples, and build a community that lives to worship, serve, grow, and reach others for Christ.”"
+                  : "“Conectar a las personas con Dios, formar discípulos comprometidos y desarrollar una comunidad que viva para adorar, servir, crecer y alcanzar a otros para Cristo.”"}
               </blockquote>
             </motion.div>
           </div>
@@ -382,13 +493,12 @@ export default function ImpactoRiverClient() {
         <div className="max-w-[1400px] mx-auto px-4 sm:px-8 lg:px-16">
           <div className="max-w-3xl mb-10 sm:mb-14">
             <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-[#202e48] font-normal tracking-tight mb-4">
-              Nuestras Sedes.
+              {isEn ? "Our Campuses." : "Nuestras Sedes."}
             </h2>
             <p className="font-sans text-base sm:text-lg text-[#555d66] font-light leading-relaxed">
-              Somos una iglesia multicampus con presencia física en el campus
-              del SEBIBE, Fusagasugá, Silvania e Ibagué; también tenemos una
-              comunidad virtual de la cual puedes hacer parte desde el lugar
-              donde te encuentres.
+              {isEn
+                ? "We are a multi-campus church with a physical presence at the SEBIBE campus, Fusagasugá, Silvania, and Ibagué; we also have a virtual community you can be part of from wherever you are."
+                : "Somos una iglesia multicampus con presencia física en el campus del SEBIBE, Fusagasugá, Silvania e Ibagué; también tenemos una comunidad virtual de la cual puedes hacer parte desde el lugar donde te encuentres."}
             </p>
           </div>
 
@@ -426,7 +536,7 @@ export default function ImpactoRiverClient() {
                     campus.isVirtual ? "text-[#93c5fd]" : "text-[#785438]"
                   }`}
                 >
-                  {campus.type}
+                  {isEn ? campus.typeEn : campus.type}
                 </span>
 
                 <h3
@@ -434,7 +544,7 @@ export default function ImpactoRiverClient() {
                     campus.isVirtual ? "text-white" : "text-[#202e48]"
                   }`}
                 >
-                  {campus.name}
+                  {isEn ? campus.nameEn : campus.name}
                 </h3>
 
                 <p
@@ -442,13 +552,13 @@ export default function ImpactoRiverClient() {
                     campus.isVirtual ? "text-white/75" : "text-[#555d66]"
                   }`}
                 >
-                  {campus.detail}
+                  {isEn ? campus.detailEn : campus.detail}
                 </p>
               </motion.div>
             ))}
           </div>
 
-          {/* CTA WhatsApp destacado (del documento) */}
+          {/* CTA WhatsApp destacado */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -458,23 +568,27 @@ export default function ImpactoRiverClient() {
           >
             <div className="max-w-2xl">
               <h3 className="font-serif text-2xl sm:text-3xl text-[#202e48] font-normal leading-snug mb-2">
-                Escríbenos y conoce más de nuestras reuniones, grupos y
-                programas.
+                {isEn
+                  ? "Write to us and learn more about our gatherings, groups, and programs."
+                  : "Escríbenos y conoce más de nuestras reuniones, grupos y programas."}
               </h3>
               <p className="font-sans text-sm sm:text-base text-[#555d66] font-light mb-0">
-                Te ayudamos a encontrar la sede o comunidad virtual más cercana
-                a ti.
+                {isEn
+                  ? "We will help you find the campus or virtual community closest to you."
+                  : "Te ayudamos a encontrar la sede o comunidad virtual más cercana a ti."}
               </p>
             </div>
 
             <a
-              href={WHATSAPP_URL}
+              href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="shrink-0 inline-flex items-center gap-3 bg-[#1ea952] hover:bg-[#178f44] text-white hover:text-white font-sans font-semibold text-base px-7 py-4 rounded-full shadow-lg shadow-[#1ea952]/25 transition-all hover:scale-[1.03]"
             >
               <WhatsAppIcon className="w-5 h-5" />
-              <span>Hablar por WhatsApp</span>
+              <span>
+                {isEn ? "Chat on WhatsApp" : "Hablar por WhatsApp"}
+              </span>
             </a>
           </motion.div>
         </div>
@@ -503,7 +617,9 @@ export default function ImpactoRiverClient() {
                 />
                 <div className="px-6 py-4 text-white">
                   <span className="font-serif text-lg sm:text-xl">
-                    Cómo llegar · Sede Silvania
+                    {isEn
+                      ? "How to get here · Silvania Campus"
+                      : "Cómo llegar · Sede Silvania"}
                   </span>
                 </div>
               </div>
@@ -512,10 +628,12 @@ export default function ImpactoRiverClient() {
             {/* Horarios y dirección */}
             <div className="lg:col-span-6">
               <span className="text-[#244cab] font-sans font-bold tracking-[0.2em] uppercase text-xs sm:text-sm mb-2.5 block">
-                PLANIFICA TU VISITA
+                {isEn ? "PLAN YOUR VISIT" : "PLANIFICA TU VISITA"}
               </span>
               <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl text-[#202e48] font-normal tracking-tight mb-8">
-                Te esperamos este fin de semana.
+                {isEn
+                  ? "We'll see you this weekend."
+                  : "Te esperamos este fin de semana."}
               </h2>
 
               <div className="divide-y divide-[#c7c6bb]">
@@ -525,18 +643,22 @@ export default function ImpactoRiverClient() {
                   </div>
                   <div>
                     <span className="text-xs font-sans font-semibold uppercase tracking-[0.14em] text-[#785438] block mb-1.5">
-                      Horarios
+                      {isEn ? "Service Times" : "Horarios"}
                     </span>
                     <p className="font-sans text-sm sm:text-base text-[#555d66] leading-relaxed mb-0">
                       <strong className="text-[#202e48] font-semibold">
-                        Servicio Dominical:
+                        {isEn ? "Sunday Service:" : "Servicio Dominical:"}
                       </strong>{" "}
-                      Domingos, 10:00 AM - 12:00 PM
+                      {isEn
+                        ? "Sundays, 10:00 AM - 12:00 PM"
+                        : "Domingos, 10:00 AM - 12:00 PM"}
                       <br />
                       <strong className="text-[#202e48] font-semibold">
-                        Reunión de Jóvenes:
+                        {isEn ? "Youth Gathering:" : "Reunión de Jóvenes:"}
                       </strong>{" "}
-                      Sábados, 4:30 PM - 6:00 PM
+                      {isEn
+                        ? "Saturdays, 4:30 PM - 6:00 PM"
+                        : "Sábados, 4:30 PM - 6:00 PM"}
                     </p>
                   </div>
                 </div>
@@ -547,12 +669,16 @@ export default function ImpactoRiverClient() {
                   </div>
                   <div>
                     <span className="text-xs font-sans font-semibold uppercase tracking-[0.14em] text-[#785438] block mb-1.5">
-                      Ubicación · Sede Silvania
+                      {isEn
+                        ? "Location · Silvania Campus"
+                        : "Ubicación · Sede Silvania"}
                     </span>
                     <p className="font-sans text-sm sm:text-base text-[#555d66] leading-relaxed mb-4">
                       Carrera 6 # 9 - 11
                       <br />
-                      Diagonal a la Alcaldía de Silvania
+                      {isEn
+                        ? "Diagonally across from Silvania City Hall"
+                        : "Diagonal a la Alcaldía de Silvania"}
                     </p>
                     <a
                       href="https://www.google.com/maps/search/?api=1&query=Carrera+6+%23+9+-+11,+Silvania,+Cundinamarca"
@@ -560,7 +686,9 @@ export default function ImpactoRiverClient() {
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-2 bg-[#202e48] hover:bg-[#244cab] text-white hover:text-white font-sans text-sm font-medium px-5 py-2.5 rounded-full transition-colors"
                     >
-                      <span>Abrir en Google Maps</span>
+                      <span>
+                        {isEn ? "Open in Google Maps" : "Abrir en Google Maps"}
+                      </span>
                       <ExternalLink className="w-4 h-4" />
                     </a>
                   </div>
@@ -582,11 +710,12 @@ export default function ImpactoRiverClient() {
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-14">
             <div className="max-w-2xl">
               <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-[#202e48] font-normal tracking-tight mb-3">
-                Nuestros Valores.
+                {isEn ? "Our Values." : "Nuestros Valores."}
               </h2>
               <p className="font-sans text-sm sm:text-lg text-[#555d66] font-light leading-relaxed mb-0">
-                Siete convicciones que reflejan quiénes somos y cómo vivimos el
-                Evangelio cada día.
+                {isEn
+                  ? "Seven convictions that reflect who we are and how we live out the Gospel every day."
+                  : "Siete convicciones que reflejan quiénes somos y cómo vivimos el Evangelio cada día."}
               </p>
             </div>
 
@@ -621,11 +750,11 @@ export default function ImpactoRiverClient() {
                     {item.letter}
                   </span>
                   <h3 className="font-serif text-xl sm:text-2xl text-[#202e48] group-hover:text-[#244cab] transition-colors">
-                    {item.title}
+                    {isEn ? item.titleEn : item.title}
                   </h3>
                 </div>
                 <p className="font-sans text-sm sm:text-base text-[#555d66] font-light leading-relaxed mb-0">
-                  {item.description}
+                  {isEn ? item.descriptionEn : item.description}
                 </p>
               </motion.article>
             ))}
@@ -643,7 +772,9 @@ export default function ImpactoRiverClient() {
         <div className="max-w-[1400px] mx-auto px-4 sm:px-8 lg:px-16">
           <div className="max-w-3xl mb-10 sm:mb-14">
             <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-[#202e48] font-normal tracking-tight">
-              Nuestros Cinco Enfoques Ministeriales.
+              {isEn
+                ? "Our Five Ministry Focuses."
+                : "Nuestros Cinco Enfoques Ministeriales."}
             </h2>
           </div>
 
@@ -670,11 +801,11 @@ export default function ImpactoRiverClient() {
                     </div>
 
                     <h3 className="font-serif text-xl sm:text-2xl text-[#202e48] font-normal mb-2">
-                      {focus.title}
+                      {isEn ? focus.titleEn : focus.title}
                     </h3>
 
                     <p className="font-sans text-sm sm:text-base text-[#555d66] font-light leading-relaxed mb-0">
-                      {focus.description}
+                      {isEn ? focus.descriptionEn : focus.description}
                     </p>
                   </div>
                 </motion.div>
@@ -698,7 +829,7 @@ export default function ImpactoRiverClient() {
         <div className="relative z-10 max-w-[1400px] mx-auto px-4 sm:px-8 lg:px-16">
           <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
             <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-white font-normal tracking-tight">
-              Nuestro Proceso.
+              {isEn ? "Our Process." : "Nuestro Proceso."}
             </h2>
           </div>
 
@@ -717,10 +848,10 @@ export default function ImpactoRiverClient() {
                   className="w-full lg:w-auto min-w-[170px] rounded-2xl bg-white/10 backdrop-blur-sm border border-white/15 px-6 py-5 text-center hover:bg-white/15 transition-colors"
                 >
                   <span className="font-mono text-xs tracking-widest text-[#93c5fd] block mb-1">
-                    PASO {step.number}
+                    {isEn ? `STEP ${step.number}` : `PASO ${step.number}`}
                   </span>
                   <span className="font-serif text-2xl sm:text-3xl text-white font-normal">
-                    {step.label}
+                    {isEn ? step.labelEn : step.label}
                   </span>
                 </motion.div>
 
@@ -738,8 +869,9 @@ export default function ImpactoRiverClient() {
             transition={{ duration: 0.6 }}
             className="text-center font-serif italic text-xl sm:text-2xl md:text-3xl text-white/95 font-light max-w-3xl mx-auto"
           >
-            &ldquo;Discípulos que hacen discípulos y transforman
-            generaciones.&rdquo;
+            {isEn
+              ? "“Disciples who make disciples and transform generations.”"
+              : "“Discípulos que hacen discípulos y transforman generaciones.”"}
           </motion.blockquote>
         </div>
       </section>
@@ -754,22 +886,21 @@ export default function ImpactoRiverClient() {
         <div className="max-w-[1400px] mx-auto px-4 sm:px-8 lg:px-16">
           <div className="max-w-4xl mb-12 sm:mb-16">
             <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-[#202e48] font-normal tracking-tight mb-5">
-              Nuestra Declaración de Fe Práctica.
+              {isEn
+                ? "Our Practical Statement of Faith."
+                : "Nuestra Declaración de Fe Práctica."}
             </h2>
             <p className="font-sans text-base sm:text-lg md:text-xl text-[#555d66] font-light leading-relaxed mb-0">
-              Somos una iglesia centrada en Cristo, fundamentada en la Biblia y
-              guiada por el Espíritu Santo. Creemos en la salvación por gracia
-              mediante la fe en Jesucristo, en la transformación del creyente,
-              en el poder de la oración, en la importancia de la comunidad
-              cristiana y en el llamado de la iglesia a llevar esperanza al
-              mundo.
+              {isEn
+                ? "We are a Christ-centered church, grounded in the Bible and led by the Holy Spirit. We believe in salvation by grace through faith in Jesus Christ, in the transformation of the believer, in the power of prayer, in the importance of Christian community, and in the church's calling to bring hope to the world."
+                : "Somos una iglesia centrada en Cristo, fundamentada en la Biblia y guiada por el Espíritu Santo. Creemos en la salvación por gracia mediante la fe en Jesucristo, en la transformación del creyente, en el poder de la oración, en la importancia de la comunidad cristiana y en el llamado de la iglesia a llevar esperanza al mundo."}
             </p>
           </div>
 
           {/* Subtítulo Creemos */}
           <div className="flex items-center gap-4 mb-8 sm:mb-10">
             <span className="font-serif text-2xl sm:text-3xl tracking-[0.22em] uppercase text-[#202e48]">
-              Creemos
+              {isEn ? "We Believe" : "Creemos"}
             </span>
             <span className="h-px bg-[#d5d4ca] flex-1" />
           </div>
@@ -789,7 +920,7 @@ export default function ImpactoRiverClient() {
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 <p className="font-sans text-sm sm:text-base text-[#202e48]/90 font-normal leading-relaxed mb-0 pt-1">
-                  {point}
+                  {isEn ? point.en : point.es}
                 </p>
               </motion.div>
             ))}

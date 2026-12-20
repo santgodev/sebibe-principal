@@ -25,6 +25,7 @@ export const translations: Record<Language, Record<string, string>> = {
     // Navbar
     inicio: "Inicio",
     nosotros: "Nosotros",
+    iglesia: "Iglesia",
     testimonios: "Estudiantes",
     vive_tu_llamado: "Vive tu Llamado",
     contacto: "Contacto",
@@ -83,6 +84,7 @@ export const translations: Record<Language, Record<string, string>> = {
     // Navbar
     inicio: "Home",
     nosotros: "About Us",
+    iglesia: "Church",
     testimonios: "Students",
     vive_tu_llamado: "Live Your Calling",
     contacto: "Contact",

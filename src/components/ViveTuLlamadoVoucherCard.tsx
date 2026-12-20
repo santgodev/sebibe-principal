@@ -1,4 +1,11 @@
+"use client";
+
+import { useLanguage } from "@/context/LanguageContext";
+
 export function ViveTuLlamadoVoucherCard() {
+  const { language } = useLanguage();
+  const isEn = language === "en";
+
   const fontScript = 'var(--font-voucher-script), "Brush Script MT", cursive';
   const fontDisplay = 'var(--font-voucher-display), system-ui, sans-serif';
   const fontSerif = 'var(--font-voucher-serif), Georgia, serif';
@@ -8,7 +15,11 @@ export function ViveTuLlamadoVoucherCard() {
       viewBox="0 0 1200 460"
       className="block h-auto w-full shrink-0 select-none"
       role="img"
-      aria-label="Voucher promocional Vive tu llamado Fest - 75% de descuento, de $200.000 a $50.000, campamento 13 y 14 de febrero"
+      aria-label={
+        isEn
+          ? "Promotional voucher Vive tu llamado Fest - 75% off, from $200,000 to $50,000, camp on February 13 & 14"
+          : "Voucher promocional Vive tu llamado Fest - 75% de descuento, de $200.000 a $50.000, campamento 13 y 14 de febrero"
+      }
     >
       <defs>
         <linearGradient id="sebibe-promo-bg" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -72,7 +83,7 @@ export function ViveTuLlamadoVoucherCard() {
           strokeWidth="1"
         />
 
-        {/* Tilted Bono script in stub */}
+        {/* Tilted Bono / Bonus script in stub */}
         <g transform="rotate(-6 105 66)">
           <text
             x="105"
@@ -82,7 +93,7 @@ export function ViveTuLlamadoVoucherCard() {
             fill="#FFFFFF"
             textAnchor="middle"
           >
-            Bono
+            {isEn ? "Bonus" : "Bono"}
           </text>
         </g>
 
@@ -108,7 +119,7 @@ export function ViveTuLlamadoVoucherCard() {
           fill="#DFC178"
           textAnchor="middle"
         >
-          Vive tu llamado
+          {isEn ? "Live Your Calling" : "Vive tu llamado"}
         </text>
 
         {/* 75% OFF stack in stub */}
@@ -145,7 +156,7 @@ export function ViveTuLlamadoVoucherCard() {
           fill="rgba(255,255,255,0.52)"
           textAnchor="middle"
         >
-          Antes $200.000
+          {isEn ? "Was $200.000" : "Antes $200.000"}
         </text>
         <line
           x1="56"
@@ -168,7 +179,7 @@ export function ViveTuLlamadoVoucherCard() {
           fill="#0F172A"
           textAnchor="middle"
         >
-          PAGAS $50.000
+          {isEn ? "PAY $50.000" : "PAGAS $50.000"}
         </text>
 
         {/* Crisp white rounded emblem card for SEBIBE logo */}
@@ -193,7 +204,7 @@ export function ViveTuLlamadoVoucherCard() {
           fill="#DFC178"
           textAnchor="middle"
         >
-          13 Y 14 DE FEBRERO
+          {isEn ? "FEBRUARY 13 & 14" : "13 Y 14 DE FEBRERO"}
         </text>
 
         {/* Perforation dashed line */}
@@ -217,7 +228,9 @@ export function ViveTuLlamadoVoucherCard() {
           letterSpacing="3.4"
           fill="rgba(223, 193, 120, 0.88)"
         >
-          INVITACIÓN OFICIAL · CURSO VIRTUAL
+          {isEn
+            ? "OFFICIAL INVITATION · VIRTUAL COURSE"
+            : "INVITACIÓN OFICIAL · CURSO VIRTUAL"}
         </text>
 
         {/* Calligraphic tilted Bono script + matte print-foil swashes */}
@@ -230,7 +243,7 @@ export function ViveTuLlamadoVoucherCard() {
             fill="#FFFFFF"
             textAnchor="middle"
           >
-            Bono
+            {isEn ? "Bonus" : "Bono"}
           </text>
         </g>
         <path
@@ -260,7 +273,7 @@ export function ViveTuLlamadoVoucherCard() {
             letterSpacing="1.6"
             fill="rgba(255,255,255,0.68)"
           >
-            ANTES $200.000
+            {isEn ? "WAS $200.000" : "ANTES $200.000"}
           </text>
           <line
             x1="612"
@@ -331,7 +344,9 @@ export function ViveTuLlamadoVoucherCard() {
             fontSize="17"
             fill="rgba(255,255,255,0.88)"
           >
-            Campamento · 13 y 14 de febrero · 75% de descuento
+            {isEn
+              ? "Camp · February 13 & 14 · 75% discount"
+              : "Campamento · 13 y 14 de febrero · 75% de descuento"}
           </text>
         </g>
 
@@ -353,7 +368,9 @@ export function ViveTuLlamadoVoucherCard() {
           letterSpacing="2.2"
           fill="rgba(255,255,255,0.62)"
         >
-          COMPLETA EL CURSO VIVE TU LLAMADO · REDIME UNA VEZ
+          {isEn
+            ? "COMPLETE THE VIVE TU LLAMADO COURSE · SINGLE REDEMPTION"
+            : "COMPLETA EL CURSO VIVE TU LLAMADO · REDIME UNA VEZ"}
         </text>
 
         {/* Right vertical rule & brand stamp */}
@@ -388,7 +405,7 @@ export function ViveTuLlamadoVoucherCard() {
             fill="rgba(255,255,255,0.58)"
             textAnchor="middle"
           >
-            CAMPAMENTO 13–14 DE FEBRERO
+            {isEn ? "CAMP · FEBRUARY 13–14" : "CAMPAMENTO 13–14 DE FEBRERO"}
           </text>
         </g>
       </g>

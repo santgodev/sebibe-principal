@@ -1,27 +1,39 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { X } from "lucide-react";
 import { ViveTuLlamadoVoucherCard } from "./ViveTuLlamadoVoucherCard";
+import { useLanguage } from "@/context/LanguageContext";
 
 const FORM_URL = "https://virtual.sebibe.org/inscripcion-jovenes";
 const STORAGE_KEY = "sebibe_vtl_promo_seen";
 
 export function VoucherPromoModal() {
+  const { language } = useLanguage();
+  const isEn = language === "en";
   const [isOpen, setIsOpen] = useState(false);
 
-  useEffect(() => {
+  const handleClose = useCallback(() => {
+    setIsOpen(false);
     try {
-      const seen = sessionStorage.getItem(STORAGE_KEY);
-      if (!seen) {
-        const timer = window.setTimeout(() => {
-          setIsOpen(true);
-        }, 550);
-        return () => window.clearTimeout(timer);
-      }
+      sessionStorage.setItem(STORAGE_KEY, "1");
     } catch {
-      setIsOpen(true);
+      // Ignore storage failures
     }
+  }, []);
+
+  useEffect(() => {
+    let shouldOpen = true;
+    try {
+      shouldOpen = !sessionStorage.getItem(STORAGE_KEY);
+    } catch {
+      shouldOpen = true;
+    }
+    if (!shouldOpen) return;
+    const timer = window.setTimeout(() => {
+      setIsOpen(true);
+    }, 550);
+    return () => window.clearTimeout(timer);
   }, []);
 
   useEffect(() => {
@@ -35,16 +47,7 @@ export function VoucherPromoModal() {
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [isOpen]);
-
-  const handleClose = () => {
-    setIsOpen(false);
-    try {
-      sessionStorage.setItem(STORAGE_KEY, "1");
-    } catch {
-      // Ignore storage failures
-    }
-  };
+  }, [isOpen, handleClose]);
 
   return (
     <>
@@ -52,10 +55,16 @@ export function VoucherPromoModal() {
         <button
           type="button"
           onClick={() => setIsOpen(true)}
-          aria-label="Ver voucher del 75% para Vive tu llamado Fest"
+          aria-label={
+            isEn
+              ? "View 75% discount voucher for Vive tu llamado Fest"
+              : "Ver voucher del 75% para Vive tu llamado Fest"
+          }
           className="fixed bottom-5 right-5 z-40 rounded-full border border-[#d5d4ca] bg-[#f5f3ec]/95 px-5 py-2.5 text-xs font-medium tracking-[0.06em] text-[#202e48] shadow-[0_10px_28px_rgba(23,37,84,0.14)] backdrop-blur-sm transition-colors hover:border-[#172554] hover:bg-[#172554] hover:text-[#f5f3ec]"
         >
-          Bono 75% · Vive tu llamado
+          {isEn
+            ? "75% Voucher · Live Your Calling"
+            : "Bono 75% · Vive tu llamado"}
         </button>
       )}
 
@@ -73,7 +82,7 @@ export function VoucherPromoModal() {
             <button
               type="button"
               onClick={handleClose}
-              aria-label="Cerrar invitación"
+              aria-label={isEn ? "Close invitation" : "Cerrar invitación"}
               className="absolute right-4 top-4 z-10 flex h-8 w-8 items-center justify-center rounded-full border border-[#d5d4ca] bg-[#f5f3ec] text-[#555d66] transition-colors hover:border-[#202e48] hover:text-[#202e48]"
             >
               <X className="h-4 w-4" strokeWidth={1.6} />
@@ -81,20 +90,40 @@ export function VoucherPromoModal() {
 
             <div className="mx-auto max-w-2xl px-8 sm:px-10 text-center">
               <p className="text-[10.5px] sm:text-[11px] font-medium uppercase tracking-[0.2em] text-[#555d66]">
-                SEBIBE · VIVE TU LLAMADO FEST · 13 Y 14 DE FEBRERO
+                {isEn
+                  ? "SEBIBE · VIVE TU LLAMADO FEST · FEBRUARY 13 & 14"
+                  : "SEBIBE · VIVE TU LLAMADO FEST · 13 Y 14 DE FEBRERO"}
               </p>
 
               <h2
                 id="voucher-modal-title"
                 className="mt-2 font-serif text-[26px] sm:text-[32px] font-normal leading-[1.15] tracking-[-0.02em] text-[#202e48]"
               >
-                Cursa <span className="italic text-[#1E3A8A]">Vive tu llamado</span> y asegura tu bono del 75%
+                {isEn ? (
+                  <>
+                    Take <span className="italic text-[#1E3A8A]">Live Your Calling</span> and secure your 75% voucher
+                  </>
+                ) : (
+                  <>
+                    Cursa <span className="italic text-[#1E3A8A]">Vive tu llamado</span> y asegura tu bono del 75%
+                  </>
+                )}
               </h2>
 
               <p className="mx-auto mt-2 max-w-xl text-sm leading-relaxed text-[#555d66]">
-                Inscríbete hoy en el curso virtual, complétalo a tu ritmo y recibe este voucher oficial para pagar{" "}
-                <strong className="font-semibold text-[#202e48]">$50.000</strong> en lugar de{" "}
-                <span className="line-through opacity-75">$200.000</span>.
+                {isEn ? (
+                  <>
+                    Enroll today in the virtual course, complete it at your own pace, and receive this official voucher to pay{" "}
+                    <strong className="font-semibold text-[#202e48]">$50.000</strong> instead of{" "}
+                    <span className="line-through opacity-75">$200.000</span>.
+                  </>
+                ) : (
+                  <>
+                    Inscríbete hoy en el curso virtual, complétalo a tu ritmo y recibe este voucher oficial para pagar{" "}
+                    <strong className="font-semibold text-[#202e48]">$50.000</strong> en lugar de{" "}
+                    <span className="line-through opacity-75">$200.000</span>.
+                  </>
+                )}
               </p>
             </div>
 
@@ -109,7 +138,9 @@ export function VoucherPromoModal() {
                 rel="noopener noreferrer"
                 className="inline-flex w-full sm:w-auto items-center justify-center rounded-full bg-[#172554] px-7 py-3 text-sm font-medium tracking-[0.02em] text-[#f5f3ec] transition-colors hover:bg-[#1E3A8A]"
               >
-                Inscribirme en Vive tu llamado
+                {isEn
+                  ? "Enroll in Live Your Calling"
+                  : "Inscribirme en Vive tu llamado"}
               </a>
 
               <button
@@ -117,7 +148,7 @@ export function VoucherPromoModal() {
                 onClick={handleClose}
                 className="inline-flex w-full sm:w-auto items-center justify-center rounded-full border border-[#d5d4ca] bg-transparent px-6 py-3 text-sm font-medium text-[#202e48] transition-colors hover:border-[#202e48]/40 hover:bg-[#eae7dc]"
               >
-                Seguir en sebibe.org
+                {isEn ? "Continue on sebibe.org" : "Seguir en sebibe.org"}
               </button>
             </div>
           </div>
@@ -128,26 +159,50 @@ export function VoucherPromoModal() {
 }
 
 export function VoucherPromoSection() {
-  const steps = [
-    {
-      index: "01",
-      title: "Inscríbete sin costo",
-      description:
-        "Diligencia el formulario de jóvenes para habilitar tu acceso al curso virtual Vive tu llamado.",
-    },
-    {
-      index: "02",
-      title: "Completa el curso",
-      description:
-        "Avanza a tu ritmo por las lecciones y actividades en la plataforma educativa SEBIBE.",
-    },
-    {
-      index: "03",
-      title: "Redime tu voucher",
-      description:
-        "Descarga tu bono personalizado y preséntalo para el campamento pagando $50.000.",
-    },
-  ];
+  const { language } = useLanguage();
+  const isEn = language === "en";
+
+  const steps = isEn
+    ? [
+        {
+          index: "01",
+          title: "Enroll at no cost",
+          description:
+            "Complete the youth registration form to unlock your access to the Vive tu llamado virtual course.",
+        },
+        {
+          index: "02",
+          title: "Complete the course",
+          description:
+            "Move at your own pace through the lessons and activities on the SEBIBE learning platform.",
+        },
+        {
+          index: "03",
+          title: "Redeem your voucher",
+          description:
+            "Download your personalized voucher and present it for the camp to pay $50.000.",
+        },
+      ]
+    : [
+        {
+          index: "01",
+          title: "Inscríbete sin costo",
+          description:
+            "Diligencia el formulario de jóvenes para habilitar tu acceso al curso virtual Vive tu llamado.",
+        },
+        {
+          index: "02",
+          title: "Completa el curso",
+          description:
+            "Avanza a tu ritmo por las lecciones y actividades en la plataforma educativa SEBIBE.",
+        },
+        {
+          index: "03",
+          title: "Redime tu voucher",
+          description:
+            "Descarga tu bono personalizado y preséntalo para el campamento pagando $50.000.",
+        },
+      ];
 
   return (
     <section
@@ -157,22 +212,57 @@ export function VoucherPromoSection() {
       <div className="mx-auto max-w-5xl px-6">
         <div className="mx-auto max-w-2xl text-center">
           <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-[#555d66]">
-            CAMPAMENTO JUVENIL · 13 Y 14 DE FEBRERO
+            {isEn
+              ? "YOUTH CAMP · FEBRUARY 13 & 14"
+              : "CAMPAMENTO JUVENIL · 13 Y 14 DE FEBRERO"}
           </p>
 
           <h2
             id="voucher-section-heading"
             className="mt-3 font-serif text-3xl sm:text-4xl md:text-5xl font-normal leading-[1.12] tracking-[-0.02em] text-[#202e48]"
           >
-            Vive tu llamado Fest, con{" "}
-            <span className="italic text-[#1E3A8A]">75% de descuento</span>
+            {isEn ? (
+              <>
+                Vive tu llamado Fest, with{" "}
+                <span className="italic text-[#1E3A8A]">75% discount</span>
+              </>
+            ) : (
+              <>
+                Vive tu llamado Fest, con{" "}
+                <span className="italic text-[#1E3A8A]">75% de descuento</span>
+              </>
+            )}
           </h2>
 
           <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-[#555d66]">
-            Quienes culminan el curso virtual <strong className="font-medium text-[#202e48]">Vive tu llamado</strong> reciben
-            automáticamente su voucher nominal de{" "}
-            <strong className="font-medium text-[#202e48]">$50.000</strong>{" "}
-            <span className="text-sm text-[#555d66]">(tarifa regular $200.000)</span>.
+            {isEn ? (
+              <>
+                Everyone who completes the{" "}
+                <strong className="font-medium text-[#202e48]">
+                  Live Your Calling
+                </strong>{" "}
+                virtual course automatically receives their personal{" "}
+                <strong className="font-medium text-[#202e48]">$50.000</strong>{" "}
+                voucher{" "}
+                <span className="text-sm text-[#555d66]">
+                  (regular price $200.000)
+                </span>
+                .
+              </>
+            ) : (
+              <>
+                Quienes culminan el curso virtual{" "}
+                <strong className="font-medium text-[#202e48]">
+                  Vive tu llamado
+                </strong>{" "}
+                reciben automáticamente su voucher nominal de{" "}
+                <strong className="font-medium text-[#202e48]">$50.000</strong>{" "}
+                <span className="text-sm text-[#555d66]">
+                  (tarifa regular $200.000)
+                </span>
+                .
+              </>
+            )}
           </p>
         </div>
 
@@ -203,11 +293,15 @@ export function VoucherPromoSection() {
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center rounded-full bg-[#172554] px-8 py-3.5 text-sm font-medium tracking-[0.02em] text-[#f5f3ec] transition-colors hover:bg-[#1E3A8A]"
           >
-            Solicitar inscripción y bono
+            {isEn
+              ? "Request enrollment & voucher"
+              : "Solicitar inscripción y bono"}
           </a>
 
           <span className="text-xs tracking-[0.14em] uppercase text-[#555d66]">
-            1 redención oficial por estudiante
+            {isEn
+              ? "1 official redemption per student"
+              : "1 redención oficial por estudiante"}
           </span>
         </div>
       </div>

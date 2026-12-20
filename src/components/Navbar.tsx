@@ -73,6 +73,7 @@ export default function Navbar() {
               <Link
                 key={link.name}
                 href={link.href}
+                translate={link.href === "/vive-tu-llamado" ? "no" : undefined}
                 className={`text-sm font-medium transition-colors ${
                   isSolidHeader 
                     ? isActive ? "text-[#244cab] font-semibold" : "text-[#555d66] hover:text-[#202e48]"
@@ -164,6 +165,7 @@ export default function Navbar() {
                   <Link
                     key={link.name}
                     href={link.href}
+                    translate={link.href === "/vive-tu-llamado" ? "no" : undefined}
                     className={`text-lg font-medium py-2.5 px-3 rounded-xl transition-colors flex items-center justify-between ${
                       isActive 
                         ? "text-[#244cab] bg-[#244cab]/10 font-semibold" 

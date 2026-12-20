@@ -86,7 +86,7 @@ export const translations: Record<Language, Record<string, string>> = {
     nosotros: "About Us",
     iglesia: "Church",
     testimonios: "Students",
-    vive_tu_llamado: "Live Your Calling",
+    vive_tu_llamado: "Vive tu Llamado",
     contacto: "Contact",
     matriculate: "Enroll",
     matriculate_ahora: "Enroll Now",
@@ -122,7 +122,7 @@ export const translations: Record<Language, Record<string, string>> = {
     fac_desc: "Designed for encounter, study, and transformation.",
 
     // Vive tu Llamado
-    vivel_hero_eyebrow: "LIVE YOUR CALLING",
+    vivel_hero_eyebrow: "VIVE TU LLAMADO",
     vivel_hero_title: "Your future begins",
     vivel_hero_title_2: "with a YES",
     vivel_hero_desc:

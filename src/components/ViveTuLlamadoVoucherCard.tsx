@@ -119,7 +119,7 @@ export function ViveTuLlamadoVoucherCard() {
           fill="#DFC178"
           textAnchor="middle"
         >
-          {isEn ? "Live Your Calling" : "Vive tu llamado"}
+          Vive tu llamado
         </text>
 
         {/* 75% OFF stack in stub */}

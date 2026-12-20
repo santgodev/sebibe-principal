@@ -63,7 +63,7 @@ export default function ViveTuLlamadoPage() {
     "https://wa.me/573144787072?text=" +
     encodeURIComponent(
       isEn
-        ? "Hello, I would like more information about Live Your Calling and the SEBIBE admissions process."
+        ? "Hello, I would like more information about Vive tu Llamado and the SEBIBE admissions process."
         : "Hola, quiero recibir más información sobre Vive tu Llamado y el proceso de admisión en SEBIBE."
     );
 
@@ -87,8 +87,8 @@ export default function ViveTuLlamadoPage() {
                 className="flex items-center gap-2.5 text-[#244cab] text-xs sm:text-sm font-sans font-semibold tracking-[0.2em] uppercase mb-4 sm:mb-6"
               >
                 <span className="w-2 h-2 rounded-full bg-[#244cab] animate-pulse" />
-                <span>
-                  {t("vivel_hero_eyebrow", "VIVE TU LLAMADO", "LIVE YOUR CALLING")}
+                <span translate="no">
+                  {t("vivel_hero_eyebrow", "VIVE TU LLAMADO", "VIVE TU LLAMADO")}
                 </span>
               </motion.div>
 

@@ -63,7 +63,7 @@ export function VoucherPromoModal() {
           className="fixed bottom-5 right-5 z-40 rounded-full border border-[#d5d4ca] bg-[#f5f3ec]/95 px-5 py-2.5 text-xs font-medium tracking-[0.06em] text-[#202e48] shadow-[0_10px_28px_rgba(23,37,84,0.14)] backdrop-blur-sm transition-colors hover:border-[#172554] hover:bg-[#172554] hover:text-[#f5f3ec]"
         >
           {isEn
-            ? "75% Voucher · Live Your Calling"
+            ? "75% Voucher · Vive tu llamado"
             : "Bono 75% · Vive tu llamado"}
         </button>
       )}
@@ -101,11 +101,11 @@ export function VoucherPromoModal() {
               >
                 {isEn ? (
                   <>
-                    Take <span className="italic text-[#1E3A8A]">Live Your Calling</span> and secure your 75% voucher
+                    Take <span translate="no" className="italic text-[#1E3A8A]">Vive tu llamado</span> and secure your 75% voucher
                   </>
                 ) : (
                   <>
-                    Cursa <span className="italic text-[#1E3A8A]">Vive tu llamado</span> y asegura tu bono del 75%
+                    Cursa <span translate="no" className="italic text-[#1E3A8A]">Vive tu llamado</span> y asegura tu bono del 75%
                   </>
                 )}
               </h2>
@@ -139,7 +139,7 @@ export function VoucherPromoModal() {
                 className="inline-flex w-full sm:w-auto items-center justify-center rounded-full bg-[#172554] px-7 py-3 text-sm font-medium tracking-[0.02em] text-[#f5f3ec] transition-colors hover:bg-[#1E3A8A]"
               >
                 {isEn
-                  ? "Enroll in Live Your Calling"
+                  ? "Enroll in Vive tu llamado"
                   : "Inscribirme en Vive tu llamado"}
               </a>
 
@@ -238,8 +238,8 @@ export function VoucherPromoSection() {
             {isEn ? (
               <>
                 Everyone who completes the{" "}
-                <strong className="font-medium text-[#202e48]">
-                  Live Your Calling
+                <strong translate="no" className="font-medium text-[#202e48]">
+                  Vive tu llamado
                 </strong>{" "}
                 virtual course automatically receives their personal{" "}
                 <strong className="font-medium text-[#202e48]">$50.000</strong>{" "}

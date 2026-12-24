@@ -207,7 +207,7 @@ export function VoucherPromoSection() {
   return (
     <section
       aria-labelledby="voucher-section-heading"
-      className="border-y border-[#d5d4ca] bg-[#f5f3ec] py-20 md:py-28 text-[#202e48]"
+      className="overflow-x-hidden border-y border-[#d5d4ca] bg-[#f5f3ec] py-20 md:py-28 text-[#202e48]"
     >
       <div className="mx-auto max-w-5xl px-6">
         <div className="mx-auto max-w-2xl text-center">

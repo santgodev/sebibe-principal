@@ -137,20 +137,20 @@ export default function Hero() {
               Fusagasugá
             </div>
             <div className="text-white/60 text-xs sm:text-sm font-light">
-              Vida en Comunidad
+              {t("hero_stat_campus_sub", "Vida en Comunidad", "Community Life")}
             </div>
           </div>
 
           {/* Item 2 */}
           <div className="space-y-1">
             <div className="text-white/40 text-xs tracking-wider uppercase font-mono">
-              :: Formación
+              {t("hero_stat_form_label", ":: Formación", ":: Training")}
             </div>
             <div className="text-white font-medium text-base sm:text-lg tracking-tight">
-              Liderazgo & Misión
+              {t("hero_stat_form_title", "Liderazgo & Misión", "Leadership & Mission")}
             </div>
             <div className="text-white/60 text-xs sm:text-sm font-light">
-              Programa Integral
+              {t("hero_stat_form_sub", "Programa Integral", "Holistic Program")}
             </div>
           </div>
         </motion.div>

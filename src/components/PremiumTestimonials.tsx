@@ -247,7 +247,7 @@ const testimonialsEnglish = [
     age: "17 years",
     image: "/assets/images/students/juan-jose.png",
     testimonial:
-      "During his childhood his family came to know the Lord, but it was through a financial crisis in his family that he experienced God’s provision and faithfulness. However, influenced by school friends, he began to drift away from church. In 2025 he attended a camp at SEBIBE called 'Live Your Calling,' and from that moment he decided to dedicate his life to serving and expanding God’s kingdom. Today he is preparing to impact the young people in his community.",
+      "During his childhood his family came to know the Lord, but it was through a financial crisis in his family that he experienced God’s provision and faithfulness. However, influenced by school friends, he began to drift away from church. In 2025 he attended a camp at SEBIBE called 'Vive tu Llamado,' and from that moment he decided to dedicate his life to serving and expanding God’s kingdom. Today he is preparing to impact the young people in his community.",
   },
   {
     id: 15,
@@ -280,7 +280,7 @@ const testimonialsEnglish = [
     age: "20 years",
     image: "/assets/images/students/jorge-o.png",
     testimonial:
-      "Although he was born into a Christian family in Guateque, Boyacá, for many years his relationship with church was more about habit than conviction. From a young age he served by playing the drums and was involved in ministry for several years, but he placed his focus on people instead of God. Over time he began to live a life centered on parties, comforts, and pleasures, believing he would find satisfaction there. However, throughout that process he always knew God loved him and repeatedly heard the same call: not to trust in his youth to seek God later. Even when he tried to ignore it, God kept pursuing him. Finally, in 2026, during the 'Live Your Calling' camp, he clearly understood God’s call for his life. There he decided to surrender his life completely to the Lord and begin his preparation at SEBIBE.",
+      "Although he was born into a Christian family in Guateque, Boyacá, for many years his relationship with church was more about habit than conviction. From a young age he served by playing the drums and was involved in ministry for several years, but he placed his focus on people instead of God. Over time he began to live a life centered on parties, comforts, and pleasures, believing he would find satisfaction there. However, throughout that process he always knew God loved him and repeatedly heard the same call: not to trust in his youth to seek God later. Even when he tried to ignore it, God kept pursuing him. Finally, in 2026, during the 'Vive tu Llamado' camp, he clearly understood God’s call for his life. There he decided to surrender his life completely to the Lord and begin his preparation at SEBIBE.",
   },
   {
     id: 19,
@@ -363,7 +363,11 @@ export default function PremiumTestimonials() {
                 fill
                 sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                 priority={index < 3}
-                className={styles.testimonialImg}
+                className={
+                  item.image.endsWith(".jpg") || item.image.endsWith(".jpeg")
+                    ? styles.testimonialImgCover
+                    : styles.testimonialImg
+                }
               />
             </div>
 
@@ -495,16 +499,20 @@ export default function PremiumTestimonials() {
                 >
                   <path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z" />
                 </svg>
-                Control Financiero
+                {t("control_financiero", "Control Financiero", "Financial Control")}
               </div>
               <p className={styles.instructionText}>
                 {t("instruccion_comprobante")}
               </p>
               <a
                 href={`https://wa.me/573144787072?text=${encodeURIComponent(
-                  selectedStudentName
-                    ? `Hola, acabo de realizar un apoyo para el estudiante ${selectedStudentName}. Aquí envío el comprobante por control financiero.`
-                    : "Hola, acabo de realizar un apoyo para los estudiantes del SEBIBE. Aquí envío el comprobante por control financiero.",
+                  language === "en"
+                    ? selectedStudentName
+                      ? `Hello, I just made a contribution to support student ${selectedStudentName}. Here is the receipt for financial control.`
+                      : "Hello, I just made a contribution to support SEBIBE students. Here is the receipt for financial control."
+                    : selectedStudentName
+                      ? `Hola, acabo de realizar un apoyo para el estudiante ${selectedStudentName}. Aquí envío el comprobante por control financiero.`
+                      : "Hola, acabo de realizar un apoyo para los estudiantes del SEBIBE. Aquí envío el comprobante por control financiero.",
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"

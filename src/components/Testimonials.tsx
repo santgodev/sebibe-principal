@@ -50,7 +50,7 @@ export default function Testimonials() {
           className="text-center mb-10 sm:mb-16 md:mb-24"
         >
           <span className="text-[#244cab] font-sans font-bold tracking-[0.18em] uppercase text-xs md:text-sm mb-3 sm:mb-4 block">
-            TESTIMONIOS
+            {t("testi_eyebrow", "TESTIMONIOS", "TESTIMONIALS")}
           </span>
           <h2 className="font-serif text-3xl sm:text-5xl md:text-6xl lg:text-7xl text-[#202e48] leading-tight tracking-tight mb-4 sm:mb-6">
             {t("testi_title", "Impacto Real", "Real Impact")}
@@ -107,7 +107,7 @@ export default function Testimonials() {
 
         {/* Mobile Swipe Hint */}
         <div className="flex md:hidden items-center justify-center gap-1.5 mt-4 text-[#555d66] text-xs">
-          <span>Desliza para ver más</span>
+          <span>{t("testi_swipe", "Desliza para ver más", "Swipe to see more")}</span>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
             <path d="M5 12h14M12 5l7 7-7 7"/>
           </svg>

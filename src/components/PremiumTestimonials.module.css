@@ -64,6 +64,10 @@
   object-fit: contain;
   object-position: bottom center;
 }
+.testimonialImgCover {
+  object-fit: cover;
+  object-position: center 15%;
+}
 .card:nth-child(3n + 2) .avatarBg {
   background: #dde3df;
 }

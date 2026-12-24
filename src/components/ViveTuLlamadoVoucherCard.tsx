@@ -278,7 +278,7 @@ export function ViveTuLlamadoVoucherCard() {
           <line
             x1="612"
             y1="121"
-            x2="808"
+            x2={isEn ? "780" : "808"}
             y2="121"
             stroke="#DFC178"
             strokeWidth="2.4"
@@ -365,7 +365,7 @@ export function ViveTuLlamadoVoucherCard() {
           fontFamily={fontDisplay}
           fontWeight="600"
           fontSize="10.5"
-          letterSpacing="2.2"
+          letterSpacing={isEn ? "1.6" : "2.2"}
           fill="rgba(255,255,255,0.62)"
         >
           {isEn

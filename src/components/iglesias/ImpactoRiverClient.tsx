@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import {
@@ -321,6 +321,7 @@ function SwipeHint({
 export default function ImpactoRiverClient() {
   const { language } = useLanguage();
   const isEn = language === "en";
+  const [activeValueIndex, setActiveValueIndex] = useState<number | null>(null);
 
   const visionRef = useRef<HTMLDivElement>(null);
   const campusesRef = useRef<HTMLDivElement>(null);
@@ -340,14 +341,16 @@ export default function ImpactoRiverClient() {
   };
 
   const scrollToValue = (index: number) => {
+    setActiveValueIndex(index);
     const el = valuesRef.current;
     if (!el) return;
     const card = el.children[index] as HTMLElement | undefined;
-    if (card) {
-      card.scrollIntoView({
+    if (card && el.scrollWidth > el.clientWidth) {
+      const targetLeft =
+        card.offsetLeft - (el.clientWidth - card.offsetWidth) / 2;
+      el.scrollTo({
+        left: Math.max(0, targetLeft),
         behavior: "smooth",
-        inline: "center",
-        block: "nearest",
       });
     }
   };
@@ -401,16 +404,23 @@ export default function ImpactoRiverClient() {
                 : "“Impactando vidas, formando discípulos y transformando generaciones.”"}
             </motion.p>
 
-            <motion.p
+            <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.2 }}
-              className="font-sans text-sm sm:text-lg md:text-xl text-[#555d66] font-light leading-relaxed max-w-4xl mb-6 sm:mb-8"
+              className="font-sans text-sm sm:text-lg md:text-xl text-[#555d66] font-light leading-relaxed max-w-4xl mb-6 sm:mb-8 space-y-3"
             >
-              {isEn
-                ? "It is God's dream placed in the hearts of young people who put into practice in real-world environments what they learn in the classroom. As a church, we exist to glorify God by forming disciples of Jesus Christ who live under the power of the Holy Spirit, impact their generation with the Gospel, serve with love, grow in community, and fulfill the Great Commission through the multiplication of leaders, ministries, and new churches."
-                : "Es el sueño de Dios puesto en el corazón de jóvenes que colocan en práctica los conocimientos aprendidos en las aulas en ambientes reales; como iglesia existimos para glorificar a Dios formando discípulos de Jesucristo que vivan bajo el poder del Espíritu Santo, impacten su generación con el Evangelio, sirvan con amor, crezcan en comunidad y cumplan la Gran Comisión mediante la multiplicación de líderes, ministerios y nuevas iglesias."}
-            </motion.p>
+              <p className="mb-0">
+                {isEn
+                  ? "It is God's dream placed in the hearts of young people who put into practice in real-world environments what they learn in the classroom."
+                  : "Es el sueño de Dios puesto en el corazón de jóvenes que colocan en práctica los conocimientos aprendidos en las aulas en ambientes reales."}
+              </p>
+              <p className="mb-0">
+                {isEn
+                  ? "As a church, we exist to glorify God by forming disciples of Jesus Christ who live under the power of the Holy Spirit, impact their generation with the Gospel, serve with love, grow in community, and fulfill the Great Commission through the multiplication of leaders, ministries, and new churches."
+                  : "Como iglesia existimos para glorificar a Dios formando discípulos de Jesucristo que vivan bajo el poder del Espíritu Santo, impacten su generación con el Evangelio, sirvan con amor, crezcan en comunidad y cumplan la Gran Comisión mediante la multiplicación de líderes, ministerios y nuevas iglesias."}
+              </p>
+            </motion.div>
 
             <motion.div
               initial={{ opacity: 0, y: 16 }}
@@ -835,7 +845,12 @@ export default function ImpactoRiverClient() {
                   key={item.letter}
                   onClick={() => scrollToValue(idx)}
                   aria-label={isEn ? item.titleEn : item.title}
-                  className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-[#f5f3ec] hover:bg-[#244cab] hover:text-white border border-[#d5d4ca] font-serif text-lg sm:text-xl text-[#244cab] font-semibold flex items-center justify-center transition-colors"
+                  aria-pressed={activeValueIndex === idx}
+                  className={`w-9 h-9 sm:w-11 sm:h-11 rounded-xl border font-serif text-lg sm:text-xl font-semibold flex items-center justify-center transition-colors ${
+                    activeValueIndex === idx
+                      ? "bg-[#244cab] text-white border-[#244cab] shadow-sm"
+                      : "bg-[#f5f3ec] hover:bg-[#244cab] hover:text-white border-[#d5d4ca] text-[#244cab]"
+                  }`}
                 >
                   {item.letter}
                 </button>
@@ -860,9 +875,13 @@ export default function ImpactoRiverClient() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: index * 0.05 }}
-                className={`w-[82vw] sm:w-[340px] lg:w-auto shrink-0 snap-center rounded-2xl sm:rounded-3xl p-5 sm:p-7 border border-[#d5d4ca]/80 bg-[#faf9f6] hover:border-[#244cab]/50 transition-all group ${
+                className={`w-[82vw] sm:w-[340px] lg:w-auto shrink-0 snap-center rounded-2xl sm:rounded-3xl p-5 sm:p-7 border bg-[#faf9f6] transition-all group ${
+                  activeValueIndex === index
+                    ? "border-[#244cab] ring-2 ring-[#244cab]/20"
+                    : "border-[#d5d4ca]/80 hover:border-[#244cab]/50"
+                } ${
                   index === valuesImpacto.length - 1
-                    ? "lg:col-span-3 lg:max-w-xl"
+                    ? "lg:col-span-3 lg:max-w-xl lg:mx-auto"
                     : ""
                 }`}
               >

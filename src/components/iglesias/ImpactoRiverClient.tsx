@@ -25,9 +25,8 @@ const campuses = [
     nameEn: "SEBIBE Campus",
     type: "Sede Presencial",
     typeEn: "In-Person Campus",
-    detail:
-      "Campus del Seminario Bíblico Internacional Berea, Vereda Bosachoque.",
-    detailEn: "Berea International Biblical Seminary campus, Vereda Bosachoque.",
+    detail: "Vereda Bosachoque, Km 57 Panamericana.",
+    detailEn: "Vereda Bosachoque, Km 57 Panamericana.",
     isVirtual: false,
   },
   {
@@ -35,8 +34,8 @@ const campuses = [
     nameEn: "Fusagasugá",
     type: "Sede Presencial",
     typeEn: "In-Person Campus",
-    detail: "Presencia física y comunidad activa en la región del Sumapaz.",
-    detailEn: "Physical presence and active community in the Sumapaz region.",
+    detail: "Carrera 3 # 18B - 04, Barrio El Mirador.",
+    detailEn: "Carrera 3 # 18B - 04, El Mirador neighborhood.",
     isVirtual: false,
   },
   {
@@ -54,9 +53,9 @@ const campuses = [
     type: "Sede Presencial",
     typeEn: "In-Person Campus",
     detail:
-      "Reuniones presenciales, discipulado y extensión del Reino en el Tolima.",
+      "Barrio Ciudadela Simón Bolívar, Calle 85B # 3 Sur, Mz. 32 Casa #15, Etapa 1.",
     detailEn:
-      "In-person gatherings, discipleship, and Kingdom expansion in Tolima.",
+      "Ciudadela Simón Bolívar neighborhood, Calle 85B # 3 Sur, Block 32 House #15, Stage 1.",
     isVirtual: false,
   },
   {
@@ -922,13 +921,10 @@ export default function ImpactoRiverClient() {
                   className="w-[72vw] sm:w-[260px] lg:w-auto shrink-0 snap-center rounded-2xl bg-white border border-[#d5d4ca]/80 p-5 sm:p-6 flex flex-col justify-between hover:border-[#244cab]/50 hover:shadow-md transition-all"
                 >
                   <div>
-                    <div className="flex items-center justify-between mb-4 sm:mb-5">
+                    <div className="mb-4 sm:mb-5">
                       <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-[#244cab]/10 text-[#244cab] flex items-center justify-center">
                         <Icon className="w-5 h-5" />
                       </div>
-                      <span className="font-serif text-2xl text-[#d5d4ca] font-normal">
-                        {focus.number}
-                      </span>
                     </div>
 
                     <h3 className="font-serif text-xl sm:text-2xl text-[#202e48] font-normal mb-2">
@@ -1067,14 +1063,9 @@ export default function ImpactoRiverClient() {
                 transition={{ duration: 0.4, delay: (index % 4) * 0.05 }}
                 className="w-[84vw] sm:w-[380px] md:w-auto shrink-0 snap-center rounded-2xl border border-[#d5d4ca]/80 bg-[#faf9f6] p-5 sm:p-6 flex flex-col justify-between gap-3 md:flex-row md:items-start md:gap-4 hover:border-[#244cab]/40 transition-colors"
               >
-                <div className="flex items-center justify-between md:block shrink-0">
-                  <span className="font-serif text-lg sm:text-xl font-semibold text-[#244cab] bg-[#244cab]/10 w-10 h-10 rounded-xl flex items-center justify-center">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <span className="md:hidden text-xs font-mono text-[#555d66]">
-                    {String(index + 1).padStart(2, "0")} / 14
-                  </span>
-                </div>
+                <span className="font-serif text-lg sm:text-xl font-semibold text-[#244cab] bg-[#244cab]/10 w-10 h-10 rounded-xl flex items-center justify-center shrink-0">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
                 <p className="font-sans text-sm sm:text-base text-[#202e48]/90 font-normal leading-relaxed mb-0 md:pt-1 flex-1">
                   {isEn ? point.en : point.es}
                 </p>

@@ -143,6 +143,14 @@ const testimonials = [
     testimonial:
       "Un joven hijo de pastores que, por curiosidad y malas decisiones, se apartó de Dios durante varios años. En ese tiempo se dejó llevar por las drogas, peleas y un estilo de vida que lo alejó completamente del Señor. Un día, mientras consumía, tuvo una experiencia que lo hizo reflexionar y entender que ese no era el camino para su vida. Decidió volver a Dios y buscar nuevamente su presencia. Más adelante viajó a El Salvador, donde en la iglesia que asistía su hermana tuvo un encuentro real con el Señor y entregó su vida a Cristo. Hoy testifica que Dios perdonó sus pecados, sanó su ansiedad y transformó su vida.",
   },
+  {
+    id: 20,
+    name: "Sofía García Noriega",
+    age: "25 años",
+    image: "/assets/images/students/sofia-g.jpg",
+    testimonial:
+      "Psicóloga, vivo en Zarzal, al norte del Valle del Cauca, soy hija de pastores. Aunque crecí conociendo de Dios, fue a mis 12 años, cuando me diagnosticaron una enfermedad en la columna, que comencé a conocer verdaderamente a Jesús. A mis 16 años, al someterme a una cirugía de columna, experimenté de una manera especial el amor y la fidelidad de Dios en medio de la dificultad. Años después, antes de llegar al SEBIBE, decidí renunciar a mi negocio y a mi consultorio de psicología, así como terminar mi noviazgo, para comenzar una nueva etapa. Sin embargo, mi llegada al seminario estuvo marcada por una dolorosa pérdida: el mismo día que inicié mis clases, recibí la noticia de que mi tía, una mujer a quien amaba profundamente, había perdido la vida en el terremoto ocurrido en Colombia. Esta tragedia me llevó a ausentarme del seminario durante algunos días para atravesar el duelo junto a mi familia. Al regresar, lo hice con una convicción aún mayor de mi propósito y del amor de Dios, comprendiendo que incluso en los momentos más difíciles puedo experimentar Su gracia y fidelidad. Hoy sueño con poner mi vida y mi profesión al servicio de Dios y su pueblo.",
+  },
 ];
 const testimonialsEnglish = [
   {
@@ -281,6 +289,14 @@ const testimonialsEnglish = [
     image: "/assets/images/students/esteban.png",
     testimonial:
       "A young man, the son of pastors, who out of curiosity and bad decisions drifted away from God for several years. During that time he became involved with drugs, fights, and a lifestyle that completely separated him from the Lord. One day, while using drugs, he had an experience that made him reflect and realize that was not the path for his life. He decided to return to God and seek His presence again. Later he traveled to El Salvador, where in the church his sister attended he had a real encounter with the Lord and gave his life to Christ. Today he testifies that God forgave his sins, healed his anxiety, and transformed his life.",
+  },
+  {
+    id: 20,
+    name: "Sofía García Noriega",
+    age: "25 years",
+    image: "/assets/images/students/sofia-g.jpg",
+    testimonial:
+      "A psychologist from Zarzal, in northern Valle del Cauca, I am the daughter of pastors. Although I grew up knowing about God, it was at age 12, when I was diagnosed with a spinal condition, that I truly began to know Jesus. At 16, when undergoing spinal surgery, I experienced God’s love and faithfulness in a special way in the midst of hardship. Years later, before coming to SEBIBE, I decided to give up my business and my psychology practice, as well as end my relationship, to begin a new chapter. However, my arrival at the seminary was marked by a painful loss: on the very day I started classes, I received the news that my aunt, a woman I loved deeply, had lost her life in the earthquake in Colombia. This tragedy led me to step away from the seminary for a few days to grieve alongside my family. When I returned, I did so with an even deeper conviction of my purpose and of God’s love, understanding that even in the hardest moments I can experience His grace and faithfulness. Today I dream of placing my life and my profession at the service of God and His people.",
   },
 ];
 export default function PremiumTestimonials() {

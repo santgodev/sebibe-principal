@@ -114,8 +114,7 @@ const testimonials = [
     id: 16,
     name: "Michel Herrera",
     age: "30 años",
-    image:
-      "https://api.dicebear.com/7.x/notionists/svg?seed=Michel&backgroundColor=transparent&size=200",
+    image: "/assets/images/students/michel-h.jpg",
     testimonial:
       "Desde niño tuvo una vida de dificultades y rechazo lo que llevo que en su adolescencia se sumergiera en el alcohol, malas compañías y un sentimiento de falta de propósito, mientras estudiaba para auxiliar de enfermería y en uno de esos días donde quería huir de todo escucho el testimonio de una de sus profesoras quien a la vez lo invitó a una reunión juvenil, allí empezó a conocer a Dios y desde entonces es un apasionado por Él, actualmente se prepara en el SEBIBE y cada día fortalece su fe in Dios y el propósito que Él tiene para su vida.",
   },
@@ -261,8 +260,7 @@ const testimonialsEnglish = [
     id: 16,
     name: "Michel Herrera",
     age: "30 years",
-    image:
-      "https://api.dicebear.com/7.x/notionists/svg?seed=Michel&backgroundColor=transparent&size=200",
+    image: "/assets/images/students/michel-h.jpg",
     testimonial:
       "Since childhood he experienced rejection and hardship, which led him during adolescence into alcohol, bad company, and a deep sense of lack of purpose. While studying to become a nursing assistant, one day when he wanted to escape from everything he heard the testimony of one of his teachers, who invited him to a youth meeting. There he began to know God, and since then he has been passionate about Him. Today he is preparing at SEBIBE and strengthening his faith in God and the purpose He has for his life.",
   },

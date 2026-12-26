@@ -768,8 +768,8 @@ export default function ImpactoRiverClient() {
                         {isEn ? "Sunday Service:" : "Servicio Dominical:"}
                       </strong>{" "}
                       {isEn
-                        ? "Sundays, 10:00 AM - 12:00 PM"
-                        : "Domingos, 10:00 AM - 12:00 PM"}
+                        ? "Sundays, 8:00 AM - 9:30 AM"
+                        : "Domingos, 8:00 a.m. a 9:30 a.m."}
                       <br />
                       <strong className="text-[#202e48] font-semibold">
                         {isEn ? "Youth Gathering:" : "Reunión de Jóvenes:"}

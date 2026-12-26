@@ -25,8 +25,8 @@ export default function Footer() {
             <p className={styles.brandDesc}>
               {t(
                 "ft_brand_desc",
-                "Formando líderes para la misión global con excelencia académica y espiritualidad pentecostal desde hace más de 16 años.",
-                "Equipping leaders for global mission with academic excellence and Pentecostal spirituality for over 16 years.",
+                "Formando líderes para la misión global con excelencia académica y espiritualidad pentecostal desde hace más de 17 años.",
+                "Equipping leaders for global mission with academic excellence and Pentecostal spirituality for over 17 years.",
               )}
             </p>
           </div>

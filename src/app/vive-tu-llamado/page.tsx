@@ -2,7 +2,6 @@
 
 import { useRef, useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import { motion } from "framer-motion";
 import {
   Play,
@@ -293,7 +292,7 @@ export default function ViveTuLlamadoPage() {
       <VoucherPromoSection />
 
       {/* ─────────────────────────────────────────────────────────
-          4. NUESTRA GUÍA DE FORMACIÓN (LIBRO + MALLA 2026)
+          4. NUESTRA GUÍA DE FORMACIÓN (LIBRO + MALLA 2027)
       ───────────────────────────────────────────────────────── */}
       <section
         id="guia"
@@ -346,7 +345,7 @@ export default function ViveTuLlamadoPage() {
               </p>
 
               <div className="flex flex-wrap items-center gap-3 sm:gap-4 mb-6">
-                <Link
+                <a
                   href={whatsappGuideUrl}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -356,11 +355,11 @@ export default function ViveTuLlamadoPage() {
                   <span>
                     {t(
                       "vivel_book_btn_label",
-                      "Obtener mi Guía",
-                      "Get my Guide"
+                      "Consultar por WhatsApp",
+                      "Chat on WhatsApp"
                     )}
                   </span>
-                </Link>
+                </a>
 
                 <a
                   href="/assets/VIVE%20TU%20LLAMADO_%20LIBRO..pdf"
@@ -381,8 +380,8 @@ export default function ViveTuLlamadoPage() {
               </div>
 
               <div className="pt-5 border-t border-[#d5d4ca]/80">
-                <Link
-                  href="/assets/INFORMACIÓN%20SEBIBE_%202%20Semestre%202026.pdf"
+                <a
+                  href="/assets/INFORMACION-SEBIBE-2027-I.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2.5 text-sm sm:text-base font-sans font-medium text-[#202e48] hover:text-[#244cab] transition-colors group"
@@ -391,12 +390,12 @@ export default function ViveTuLlamadoPage() {
                   <span className="border-b border-[#202e48]/30 group-hover:border-[#244cab] pb-0.5">
                     {t(
                       "vivel_curriculum_btn",
-                      "Ver Malla Curricular 2026",
-                      "View 2026 Curriculum"
+                      "Ver Información y Malla 2027 (PDF)",
+                      "View 2027 Info & Curriculum (PDF)"
                     )}
                   </span>
                   <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                </Link>
+                </a>
               </div>
             </motion.div>
           </div>

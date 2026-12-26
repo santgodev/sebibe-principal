@@ -30,7 +30,7 @@ export default function CTA() {
                   transition={{ duration: 0.8, delay: 0.15, ease: "easeOut" }}
                   className="font-sans text-base sm:text-xl md:text-2xl text-white/85 max-w-2xl mx-auto leading-relaxed mb-8 sm:mb-12 font-light"
                 >
-                    {t("cta_subtitle", "Únete a una generación de líderes apasionados por Dios y su misión. Las matrículas para el periodo 2026-I están abiertas.", "Join a generation of leaders passionate about God and his mission. Enrollments for the 2026-I period are open.")}
+                    {t("cta_subtitle", "Únete a una generación de líderes apasionados por Dios y su misión. Las matrículas para el periodo 2027-I están abiertas.", "Join a generation of leaders passionate about God and his mission. Enrollments for the 2027-I period are open.")}
                 </motion.p>
                 
                 <motion.div

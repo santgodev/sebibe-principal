@@ -157,7 +157,7 @@ export default function ProgramsSection() {
           </div>
           
           <a
-            href="/assets/INFORMACIÓN%20SEBIBE_%202%20Semestre%202026.pdf"
+            href="/assets/INFORMACION-SEBIBE-2027-I.pdf"
             target="_blank"
             rel="noopener noreferrer"
             className="group inline-flex items-center justify-center gap-3 bg-[#244cab] text-white px-7 sm:px-8 py-3.5 sm:py-4 rounded-full font-sans font-medium text-sm transition-all hover:bg-[#1d3d8a] hover:scale-105 shadow-xl shadow-[#244cab]/20 text-center w-full sm:w-auto max-w-sm"

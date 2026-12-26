@@ -72,8 +72,8 @@ export const translations: Record<Language, Record<string, string>> = {
     vivel_book_section_title: "Nuestra Guía de Formación",
     vivel_book_desc:
       "Descubre el corazón de nuestra propuesta académica y espiritual a través del libro oficial de SEBIBE.",
-    vivel_book_btn_label: "Obtener mi Guía",
-    vivel_curriculum_btn: "Ver Malla Curricular 2026",
+    vivel_book_btn_label: "Consultar por WhatsApp",
+    vivel_curriculum_btn: "Ver Información y Malla 2027 (PDF)",
     vivel_cta_title: "¿Estás listo para responder?",
     vivel_cta_btn: "Inicia tu Proceso de Admisión",
 
@@ -131,8 +131,8 @@ export const translations: Record<Language, Record<string, string>> = {
     vivel_book_section_title: "Our Training Guide",
     vivel_book_desc:
       "Discover the heart of our academic and spiritual proposal through the official SEBIBE book.",
-    vivel_book_btn_label: "Get my Guide",
-    vivel_curriculum_btn: "View 2026 Curriculum",
+    vivel_book_btn_label: "Chat on WhatsApp",
+    vivel_curriculum_btn: "View 2027 Info & Curriculum (PDF)",
     vivel_cta_title: "Are you ready to answer?",
     vivel_cta_btn: "Start your Admission Process",
 
